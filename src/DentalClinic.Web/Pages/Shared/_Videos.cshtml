@@ -1,0 +1,20 @@
+@model List<CaseVideo>
+@{ var treatments = await Site.GetTreatmentsAsync(); }
+<ul class="videos">
+    @foreach (var video in Model)
+    {
+        <li>
+            <a href="@Site.To(Paths.Video(video.Id))">
+                <div class="cover">
+                    <img src="@Paths.SmallPhoto(video.CoverPhotoId)" loading="lazy" alt="">
+                    <partial name="_Play" />
+                </div>
+                <strong>@(Site.IsEnglish ? video.TitleEn : video.TitleAr)</strong>
+                @if (treatments.Find(t => t.Slug == video.TreatmentSlug) is { } treatment)
+                {
+                    <small>@Site.Text(treatment).Name</small>
+                }
+            </a>
+        </li>
+    }
+</ul>

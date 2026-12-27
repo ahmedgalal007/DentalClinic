@@ -12,7 +12,7 @@ public partial class PublicPagesTests(ClinicSite site) : IClassFixture<ClinicSit
   public static TheoryData<string> Pages =>
   [
     "/", "/dental-implants", "/dental-crowns", "/dental-bridges", "/dentures", "/dentures/complete", "/dentures/partial",
-    "/dental-treatment", "/dr-mohamed-galal", "/cases", "/articles", "/contact", "/privacy"
+    "/dental-treatment", "/dr-mohamed-galal", "/cases", "/videos", "/articles", "/contact", "/privacy"
   ];
 
   [Theory, MemberData(nameof(Pages))]
@@ -122,7 +122,7 @@ public partial class PublicPagesTests(ClinicSite site) : IClassFixture<ClinicSit
   public async Task Robots_file_names_the_sitemap() =>
     Assert.Contains($"Sitemap: {ClinicSite.Url}/sitemap.xml", await site.Browser().GetStringAsync("/robots.txt", TestContext.Current.CancellationToken));
 
-  private static List<JsonElement> Data(string html)
+  internal static List<JsonElement> Data(string html)
   {
     var script = Assert.Single(Script().Matches(html));
     return [.. JsonDocument.Parse(script.Groups[1].Value).RootElement.GetProperty("@graph").EnumerateArray()];

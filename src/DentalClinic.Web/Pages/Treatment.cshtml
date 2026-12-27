@@ -114,6 +114,15 @@
         </div>
     </section>
 }
+@if (Model.Videos.Count > 0)
+{
+    <section class="blue">
+        <div class="wrap">
+            <h2>@Site.T("حالات بالفيديو", "Case videos")</h2>
+            <partial name="_Videos" model="Model.Videos" />
+        </div>
+    </section>
+}
 @if (Model.Cases.Count > 0)
 {
     <section>

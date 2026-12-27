@@ -1,0 +1,37 @@
+@page "{id:int?}"
+@model VideoModel
+@{ ViewData["Title"] = Model.Current is null ? "فيديو جديد" : "تعديل فيديو"; }
+<form class="form" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    <label>رابط الفيديو على يوتيوب<small>ارفع الفيديو على قناة العيادة في يوتيوب أولًا، ثم الصق رابطه هنا. يمكن أن يكون الفيديو عامًا أو غير مدرج، ولا يعمل إذا كان خاصًا.</small><input asp-for="Form.Address" dir="ltr" maxlength="300" required></label>
+    <label class="check"><input asp-for="Form.IsUpright">الفيديو طولي، مصوّر والهاتف في وضع رأسي<small>يُعرف ذلك تلقائيًا من روابط Shorts.</small></label>
+    <label>العلاج
+        <select asp-for="Form.TreatmentSlug">
+            @foreach (var treatment in await Site.GetTreatmentsAsync())
+            {
+                <option value="@treatment.Slug">@treatment.Ar.Name</option>
+            }
+        </select>
+    </label>
+    <label>العنوان<small>مثل: تركيب تاج زيركون لسن أمامي. لا تكتب اسم المريض.</small><input asp-for="Form.TitleAr" maxlength="100" required></label>
+    <label>الوصف<small>جملة أو اثنتان عن الحالة. يظهر تحت الفيديو وفي نتائج البحث.</small><textarea asp-for="Form.SummaryAr" rows="3" maxlength="400" required></textarea></label>
+    <div class="two">
+        <label>العنوان بالإنجليزية (اختياري)<small>يظهر الفيديو في الصفحات الإنجليزية إذا كتبت العنوان والوصف.</small><input asp-for="Form.TitleEn" dir="ltr" maxlength="100"></label>
+        <label>الوصف بالإنجليزية (اختياري)<textarea asp-for="Form.SummaryEn" rows="3" dir="ltr" maxlength="400"></textarea></label>
+    </div>
+    <div class="photo">
+        @if (Model.Current is { } current)
+        {
+            <img src="@Paths.SmallPhoto(current.CoverPhotoId)" alt="صورة الغلاف الحالية">
+        }
+        <label>صورة الغلاف (اختياري)<small>بدونها يأخذ الموقع صورة الفيديو من يوتيوب.</small><input type="file" name="Form.Cover" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <label class="check"><input asp-for="Form.HasConsent">وافق المريض كتابةً على نشر هذا الفيديو على الموقع ويوتيوب. بدون موافقته يُحفظ الفيديو ولا يظهر في الموقع.</label>
+    <div class="actions">
+        <button class="button solid">حفظ</button>
+        @if (Model.Current is not null)
+        {
+            <button class="plain danger" asp-page-handler="Delete" formnovalidate>حذف من الموقع</button>
+        }
+    </div>
+</form>

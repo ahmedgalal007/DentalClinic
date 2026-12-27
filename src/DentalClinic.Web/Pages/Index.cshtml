@@ -21,13 +21,36 @@
     };
 }
 <section class="hero blue">
-    <div class="wrap hero-text">
-        <h1>@Site.T("زراعة وتركيبات الأسنان في الحي السابع، 6\u00a0أكتوبر", "Implants, crowns and dentures in the 7th District, 6th\u00a0of\u00a0October")</h1>
-        <div>
-            <p class="lead">@Site.T("نعوّض السن المفقود ونحافظ على السن الضعيف، مع د. محمد جلال، استشاري زراعة وعلاج الأسنان.", "We replace missing teeth and keep weak ones, with Dr. Mohamed Galal, consultant in dental implants and treatment.")</p>
-            <partial name="_ContactButtons" />
+    <div class="wrap hero-top @(Model.MainVideo?.IsUpright == true ? "beside" : "")">
+        <div class="hero-text">
+            <h1>@Site.T("زراعة وتركيبات الأسنان في الحي السابع، 6\u00a0أكتوبر", "Implants, crowns and dentures in the 7th District, 6th\u00a0of\u00a0October")</h1>
+            <div>
+                <p class="lead">@Site.T("نعوّض السن المفقود ونحافظ على السن الضعيف، مع د. محمد جلال، استشاري زراعة وعلاج الأسنان.", "We replace missing teeth and keep weak ones, with Dr. Mohamed Galal, consultant in dental implants and treatment.")</p>
+                <partial name="_ContactButtons" />
+            </div>
         </div>
+        @if (Model.MainVideo is { } main)
+        {
+            var title = Site.IsEnglish ? main.TitleEn : main.TitleAr;
+            <figure class="main-video @(main.IsUpright ? "upright" : "")">
+                <a href="@Site.To(Paths.Video(main.Id))" data-player="@YouTubeAddress.Player(main.YouTubeId)" aria-label="@Site.T("شغّل الفيديو", "Play the video"): @title">
+                    <img src="@Paths.Photo(main.CoverPhotoId)" srcset="@Paths.SmallPhoto(main.CoverPhotoId) 720w, @Paths.Photo(main.CoverPhotoId) 1600w" sizes="@(main.IsUpright ? "380px" : "(max-width: 1240px) 100vw, 1200px")" fetchpriority="high" alt="">
+                    <partial name="_Play" />
+                </a>
+                <figcaption>@title</figcaption>
+            </figure>
+        }
     </div>
+    @if (Model.Videos.Count > 0)
+    {
+        <div class="wrap more-videos">
+            <div class="heading">
+                <h2>@Site.T("حالات بالفيديو", "Case videos")</h2>
+                <a href="@Site.To(Paths.Videos)">@Site.T("كل الفيديوهات", "All videos")</a>
+            </div>
+            <partial name="_Videos" model="Model.Videos" />
+        </div>
+    }
     <div id="treatments" class="drawings">
         @foreach (var (slug, note) in drawn)
         {
@@ -66,3 +89,6 @@
 }
 <section class="mist">@await Html.PartialAsync("_Faqs", (Site.T("أسئلة يسألها المرضى", "Questions that patients ask"), text.Faqs))</section>
 <partial name="_Visit" model="false" />
+@section Scripts {
+    <script type="module" src="~/js/video.js" asp-append-version="true"></script>
+}

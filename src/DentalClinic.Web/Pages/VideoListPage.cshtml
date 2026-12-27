@@ -1,0 +1,27 @@
+@page "/videos"
+@model VideoListPageModel
+@{
+    var info = PageDetails.Of(ViewData);
+    info.Title = Site.T("حالات أسنان بالفيديو في 6 أكتوبر", "Dental case videos in 6th of October");
+    info.Description = Site.T(
+        "فيديوهات لحالات زراعة وتيجان وكباري وأطقم أسنان من عيادة د. محمد جلال في الحي السابع بمدينة 6 أكتوبر.",
+        "Videos of implant, crown, bridge and denture cases from Dr. Mohamed Galal's clinic in 6th of October City.");
+    info.IsHidden = Model.Videos.Count == 0;
+    info.HasOtherLanguage = Site.IsEnglish || Model.Videos.Any(v => v.HasEnglish);
+    info.Data.Add(Schema.Page("CollectionPage", info.Title, info.Description));
+}
+<section>
+    <div class="wrap">
+        <h1>@Site.T("حالات بالفيديو", "Case videos")</h1>
+        @if (Model.Videos.Count == 0)
+        {
+            <p class="lead">@Site.T("نجهز فيديوهات الحالات الآن.", "We are preparing the videos.")</p>
+        }
+        else
+        {
+            <p class="lead">@Site.T("فيديوهات لمرضى وافقوا على نشرها. النتيجة تختلف من شخص لآخر.", "Videos of patients who agreed to publish them. Results differ from person to person.")</p>
+            <partial name="_Videos" model="Model.Videos" />
+        }
+    </div>
+</section>
+<partial name="_Visit" model="false" />

@@ -69,6 +69,7 @@
                 {
                     <a href="@Site.To("/" + treatment.Slug)">@Site.Text(treatment).Name</a>
                 }
+                <a href="@Site.To(Paths.Videos)">@Site.T("حالات بالفيديو", "Case videos")</a>
                 <a href="@Site.To(Paths.Articles)">@Site.T("المقالات", "Articles")</a>
                 <a href="@Site.To(Paths.Privacy)">@Site.T("الخصوصية", "Privacy")</a>
             </nav>
@@ -79,5 +80,6 @@
         <a class="button solid" href="@whatsApp">@Site.T("واتساب", "WhatsApp")</a>
         <a class="button" href="@call">@Site.T("اتصال", "Call")</a>
     </div>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

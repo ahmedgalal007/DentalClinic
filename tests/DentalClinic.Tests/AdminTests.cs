@@ -8,7 +8,8 @@ public class AdminTests(ClinicSite site) : IClassFixture<ClinicSite>
 {
   private static readonly string[] _pages =
   [
-    "/admin", "/admin/bookings", "/admin/clinic", "/admin/home", "/admin/treatments", "/admin/treatment/1", "/admin/cases",
+    "/admin", "/admin/bookings", "/admin/clinic", "/admin/home", "/admin/treatments", "/admin/treatment/1", "/admin/cases", "/admin/videos",
+    "/admin/video",
     "/admin/articles", "/admin/article", "/admin/password"
   ];
 

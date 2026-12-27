@@ -33,6 +33,7 @@ public class IndexModel(ClinicDb db, SiteContext site) : PageModel
 
     var waiting = (await site.GetTreatmentsAsync()).Count(t => t.ReviewedOn is null);
     Check(waiting > 0, $"مراجعة الدكتور لصفحات العلاج ({waiting})", "لا تظهر الصفحة في نتائج البحث قبل موافقة الدكتور على نصها.", "/admin/treatments");
+    Check(!await db.Videos.AnyAsync(v => v.IsPublished), "فيديوهات الحالات", "يظهر الفيديو الرئيسي كبيرًا في أعلى الصفحة الرئيسية، وتحته باقي الفيديوهات.", "/admin/videos");
     Check(!await db.Cases.AnyAsync(c => c.IsPublished), "حالات قبل وبعد", "لا يظهر هذا الجزء في الصفحة الرئيسية قبل نشر أول حالة.", "/admin/cases");
   }
 }

@@ -95,6 +95,35 @@ public class Case
   public DateTime CreatedAt { get; set; }
 }
 
+/// <summary>A film of a patient's treatment. YouTube keeps the film itself, and shows it at any speed of connection.</summary>
+public class CaseVideo
+{
+  public int Id { get; set; }
+  public string YouTubeId { get; set; } = "";
+  public string TreatmentSlug { get; set; } = "";
+  public string TitleAr { get; set; } = "";
+  public string SummaryAr { get; set; } = "";
+
+  /// <summary>Without an English title, the video is only on the Arabic pages.</summary>
+  public string? TitleEn { get; set; }
+  public string? SummaryEn { get; set; }
+
+  /// <summary>The picture before the video starts.</summary>
+  public Guid CoverPhotoId { get; set; }
+
+  /// <summary>Filmed with the phone upright.</summary>
+  public bool IsUpright { get; set; }
+
+  /// <summary>The large one at the top of the home page.</summary>
+  public bool IsMain { get; set; }
+  public bool IsPublished { get; set; }
+
+  /// <summary>In UTC.</summary>
+  public DateTime CreatedAt { get; set; }
+
+  public bool HasEnglish => !string.IsNullOrWhiteSpace(TitleEn) && !string.IsNullOrWhiteSpace(SummaryEn);
+}
+
 public class Article
 {
   public int Id { get; set; }

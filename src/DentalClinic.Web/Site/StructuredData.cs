@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Unicode;
 using DentalClinic.Web.Data;
+using DentalClinic.Web.Videos;
 using Microsoft.AspNetCore.Html;
 
 namespace DentalClinic.Web.Site;
@@ -65,6 +66,19 @@ public class StructuredData(SiteContext site)
     ["url"] = site.Absolute(site.Path),
     ["provider"] = Reference(ClinicId),
     ["areaServed"] = City()
+  };
+
+  public JsonObject Video(CaseVideo video, string title, string summary) => new()
+  {
+    ["@type"] = "VideoObject",
+    ["@id"] = $"{site.Absolute(site.Path)}#video",
+    ["name"] = title,
+    ["description"] = summary,
+    ["thumbnailUrl"] = $"{site.BaseUrl}{Paths.Photo(video.CoverPhotoId)}",
+    ["uploadDate"] = Iso(video.CreatedAt),
+    ["embedUrl"] = YouTubeAddress.Player(video.YouTubeId),
+    ["inLanguage"] = site.Language,
+    ["publisher"] = Reference(ClinicId)
   };
 
   public JsonObject Article(Article article, string title, string summary)

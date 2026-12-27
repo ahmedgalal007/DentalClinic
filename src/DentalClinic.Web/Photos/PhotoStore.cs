@@ -24,7 +24,13 @@ public class PhotoStore(ClinicDb db)
 
     using var buffer = new MemoryStream();
     await file.CopyToAsync(buffer);
-    if (Make(buffer.ToArray()) is not { } photo) return null;
+    return Add(buffer.ToArray());
+  }
+
+  /// <inheritdoc cref="AddAsync"/>
+  public Guid? Add(byte[] file)
+  {
+    if (Make(file) is not { } photo) return null;
 
     db.Photos.Add(photo);
     return photo.Id;
