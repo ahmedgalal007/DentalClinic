@@ -5,6 +5,7 @@ using DentalClinic.Web.Appointments;
 using DentalClinic.Web.Data;
 using DentalClinic.Web.Photos;
 using DentalClinic.Web.Site;
+using DentalClinic.Web.Videos;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
@@ -48,6 +49,8 @@ builder.Services.AddScoped<SiteContext>();
 builder.Services.AddScoped<StructuredData>();
 builder.Services.AddScoped<AppointmentCalendar>();
 builder.Services.AddScoped<PhotoStore>();
+builder.Services.AddScoped<VideoList>();
+builder.Services.AddHttpClient<YouTubeCovers>(client => client.Timeout = TimeSpan.FromSeconds(10));
 
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddRazorPages(options =>
@@ -85,7 +88,7 @@ app.Use((context, next) =>
 {
   var headers = context.Response.Headers;
   headers.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
-    + "frame-src https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+    + "frame-src https://www.google.com https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
   headers.XContentTypeOptions = "nosniff";
   headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
   return next();

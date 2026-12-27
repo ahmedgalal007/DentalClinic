@@ -7,14 +7,19 @@ public static class Clinic
   public const string NameEn = "Dental Clinic Dr. Mohamed Galal";
   public const string DoctorAr = "د. محمد جلال";
   public const string DoctorEn = "Dr. Mohamed Galal";
-  public const string DoctorTitleAr = "استشاري زراعة وعلاج الأسنان";
-  public const string DoctorTitleEn = "Consultant in dental implants and treatment";
-  public const string DistrictAr = "الحي السابع";
-  public const string DistrictEn = "7th District";
-  public const string CityAr = "مدينة 6 أكتوبر";
-  public const string CityEn = "6th of October City";
-  public const string RegionAr = "الجيزة";
-  public const string RegionEn = "Giza";
+  public static readonly string[] DoctorTitlesAr = ["استشاري تركيبات الأسنان", "استشاري طب الفم وعلاج اللثة", "أخصائي زراعة الأسنان"];
+  public static readonly string[] DoctorTitlesEn =
+    ["Consultant in prosthodontics", "Consultant in oral medicine and periodontics", "Specialist in dental implants"];
+  public const string DistrictAr = "العصافرة بحري";
+  public const string DistrictEn = "Asafra Bahri";
+
+  /// <summary>Where the clinic wants its patients to come from, the most important first. The first one is the clinic's own.</summary>
+  public static readonly string[] AreasAr = [DistrictAr, "العصافرة قبلي", "المندرة", "المنتزه", "سيدي بشر", "ميامي"];
+  public static readonly string[] AreasEn = [DistrictEn, "Asafra Qibli", "Mandara", "Montaza", "Sidi Bishr", "Miami"];
+  public const string CityAr = "الإسكندرية";
+  public const string CityEn = "Alexandria";
+  public const string RegionAr = "محافظة الإسكندرية";
+  public const string RegionEn = "Alexandria Governorate";
 
   private static readonly TimeZoneInfo _zone = TimeZoneInfo.FindSystemTimeZoneById("Africa/Cairo");
 

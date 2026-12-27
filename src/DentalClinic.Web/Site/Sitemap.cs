@@ -33,6 +33,9 @@ public static class Sitemap
       foreach (var treatment in (await site.GetTreatmentsAsync()).Where(t => t.ReviewedOn is not null)) Add("/" + treatment.Slug);
       Add(Paths.Doctor);
       if (await db.Cases.AnyAsync(c => c.IsPublished)) Add(Paths.Cases);
+      var videos = await db.Videos.AsNoTracking().Where(v => v.IsPublished).ToListAsync();
+      if (videos.Count > 0) Add(Paths.Videos, videos.Any(v => v.HasEnglish));
+      foreach (var video in videos) Add(Paths.Video(video.Id), video.HasEnglish);
       Add(Paths.Contact);
       var articles = await db.Articles.AsNoTracking().Where(a => a.PublishedAt != null).ToListAsync();
       if (articles.Count > 0) Add(Paths.Articles, articles.Any(a => a.HasEnglish));

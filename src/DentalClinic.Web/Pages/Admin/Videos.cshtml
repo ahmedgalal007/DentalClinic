@@ -1,0 +1,28 @@
+@page
+@model VideosModel
+@{
+    ViewData["Title"] = "فيديوهات الحالات";
+    var treatments = await Site.GetTreatmentsAsync();
+}
+<p><a class="button solid" href="/admin/video">فيديو جديد</a></p>
+<p>يظهر الفيديو الرئيسي كبيرًا في أعلى الصفحة الرئيسية، وتحته باقي الفيديوهات من الأحدث إلى الأقدم.</p>
+<ul class="rows">
+    @foreach (var video in Model.Videos)
+    {
+        <li>
+            <div><strong>@video.TitleAr</strong><small>@treatments.Find(t => t.Slug == video.TreatmentSlug)?.Ar.Name</small><small>@(!video.IsPublished ? "غير منشور" : video.IsMain ? "منشور، وهو الفيديو الرئيسي" : "منشور")</small></div>
+            @if (video.IsPublished)
+            {
+                <a href="@Paths.Video(video.Id)">عرض</a>
+            }
+            <a href="/admin/video/@video.Id">تعديل</a>
+            @if (video.IsPublished && !video.IsMain)
+            {
+                <form method="post">
+                    <input type="hidden" name="id" value="@video.Id">
+                    <button class="plain" asp-page-handler="Main">اجعله الرئيسي</button>
+                </form>
+            }
+        </li>
+    }
+</ul>

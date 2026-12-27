@@ -10,9 +10,14 @@
         <legend>التواصل</legend>
         <div class="two">
             <label>رقم الهاتف<input asp-for="Form.Phone" type="tel" dir="ltr" maxlength="30"></label>
+            <label>رقم هاتف ثانٍ<input asp-for="Form.SecondPhone" type="tel" dir="ltr" maxlength="30"></label>
             <label>رقم واتساب<input asp-for="Form.WhatsApp" type="tel" dir="ltr" maxlength="30"></label>
-            <label>العنوان بالعربية<small>الشارع ورقم العمارة وعلامة قريبة. يضيف الموقع الحي والمدينة.</small><input asp-for="Form.AddressAr" maxlength="200"></label>
+            <label>العنوان بالعربية<small>الشارع ورقم العمارة. يضيف الموقع العصافرة بحري والإسكندرية.</small><input asp-for="Form.AddressAr" maxlength="200"></label>
             <label>العنوان بالإنجليزية<small>العنوان نفسه للصفحات الإنجليزية.</small><input asp-for="Form.AddressEn" dir="ltr" maxlength="200"></label>
+        </div>
+        <div class="two">
+            <label>علامة قريبة بالعربية<input asp-for="Form.LandmarkAr" maxlength="200"></label>
+            <label>علامة قريبة بالإنجليزية<input asp-for="Form.LandmarkEn" dir="ltr" maxlength="200"></label>
         </div>
         <label>الموقع على خرائط جوجل<small>افتح العيادة في خرائط جوجل على الكمبيوتر وانسخ العنوان من شريط المتصفح، أو الصق الإحداثيات مثل 29.9700, 30.9400.</small><input asp-for="Form.Map" dir="ltr" maxlength="2000"></label>
         <div class="two">

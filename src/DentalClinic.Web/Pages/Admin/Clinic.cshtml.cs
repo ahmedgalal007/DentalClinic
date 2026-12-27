@@ -25,9 +25,12 @@ public class ClinicModel(ClinicDb db, PhotoStore photos) : PageModel
   public class ClinicForm
   {
     public string? Phone { get; set; }
+    public string? SecondPhone { get; set; }
     public string? WhatsApp { get; set; }
     public string? AddressAr { get; set; }
     public string? AddressEn { get; set; }
+    public string? LandmarkAr { get; set; }
+    public string? LandmarkEn { get; set; }
     public string? Map { get; set; }
     public string? GoogleProfileUrl { get; set; }
     public string? FacebookUrl { get; set; }
@@ -56,9 +59,12 @@ public class ClinicModel(ClinicDb db, PhotoStore photos) : PageModel
     Form = new()
     {
       Phone = settings.Phone,
+      SecondPhone = settings.SecondPhone,
       WhatsApp = settings.WhatsApp,
       AddressAr = settings.AddressAr,
       AddressEn = settings.AddressEn,
+      LandmarkAr = settings.LandmarkAr,
+      LandmarkEn = settings.LandmarkEn,
       Map = settings is { Latitude: { } latitude, Longitude: { } longitude }
         ? MapLocation.Format(latitude, longitude).Replace(",", ", ") : null,
       GoogleProfileUrl = settings.GoogleProfileUrl,
@@ -90,6 +96,7 @@ public class ClinicModel(ClinicDb db, PhotoStore photos) : PageModel
     Form.DaysOff.RemoveAll(d => ReadDate(d) is null);
 
     if (Form.Phone is not null && PhoneNumber.Normalize(Form.Phone) is null) Problem("رقم الهاتف غير صحيح.");
+    if (Form.SecondPhone is not null && PhoneNumber.Normalize(Form.SecondPhone) is null) Problem("رقم الهاتف الثاني غير صحيح.");
     if (Form.WhatsApp is not null && PhoneNumber.Normalize(Form.WhatsApp) is null) Problem("رقم واتساب غير صحيح.");
     if (Form.SlotMinutes is < 10 or > 240) Problem("مدة الزيارة بين 10 و240 دقيقة.");
     foreach (var url in new[] { Form.GoogleProfileUrl, Form.FacebookUrl, Form.InstagramUrl })
@@ -124,9 +131,12 @@ public class ClinicModel(ClinicDb db, PhotoStore photos) : PageModel
     if (!ModelState.IsValid) return Page();
 
     settings.Phone = Form.Phone?.Trim();
+    settings.SecondPhone = Form.SecondPhone?.Trim();
     settings.WhatsApp = Form.WhatsApp?.Trim();
     settings.AddressAr = Form.AddressAr?.Trim();
     settings.AddressEn = Form.AddressEn?.Trim();
+    settings.LandmarkAr = Form.LandmarkAr?.Trim();
+    settings.LandmarkEn = Form.LandmarkEn?.Trim();
     settings.Latitude = place?.Latitude;
     settings.Longitude = place?.Longitude;
     settings.GoogleProfileUrl = Form.GoogleProfileUrl;

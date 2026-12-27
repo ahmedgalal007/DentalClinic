@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Unicode;
 using DentalClinic.Web.Data;
+using DentalClinic.Web.Videos;
 using Microsoft.AspNetCore.Html;
 
 namespace DentalClinic.Web.Site;
@@ -42,7 +43,7 @@ public class StructuredData(SiteContext site)
       ["@id"] = DoctorId,
       ["name"] = site.DoctorName,
       ["alternateName"] = site.T(Clinic.DoctorEn, Clinic.DoctorAr),
-      ["jobTitle"] = site.DoctorTitle,
+      ["jobTitle"] = new JsonArray([.. site.DoctorTitles.Select(t => JsonValue.Create(t))]),
       ["url"] = site.Absolute(Paths.Doctor),
       ["worksFor"] = Reference(ClinicId)
     };
@@ -64,7 +65,20 @@ public class StructuredData(SiteContext site)
     ["description"] = text.Summary,
     ["url"] = site.Absolute(site.Path),
     ["provider"] = Reference(ClinicId),
-    ["areaServed"] = City()
+    ["areaServed"] = Areas()
+  };
+
+  public JsonObject Video(CaseVideo video, string title, string summary) => new()
+  {
+    ["@type"] = "VideoObject",
+    ["@id"] = $"{site.Absolute(site.Path)}#video",
+    ["name"] = title,
+    ["description"] = summary,
+    ["thumbnailUrl"] = $"{site.BaseUrl}{Paths.Photo(video.CoverPhotoId)}",
+    ["uploadDate"] = Iso(video.CreatedAt),
+    ["embedUrl"] = YouTubeAddress.Player(video.YouTubeId),
+    ["inLanguage"] = site.Language,
+    ["publisher"] = Reference(ClinicId)
   };
 
   public JsonObject Article(Article article, string title, string summary)
@@ -142,6 +156,7 @@ public class StructuredData(SiteContext site)
       ["image"] = settings.EntrancePhotoId is { } photo
         ? $"{site.BaseUrl}{Paths.Photo(photo)}" : $"{site.BaseUrl}{Paths.SharePicture}",
       ["address"] = address,
+      ["areaServed"] = Areas(),
       ["employee"] = Reference(DoctorId),
       ["hasOfferCatalog"] = new JsonObject
       {
@@ -160,7 +175,9 @@ public class StructuredData(SiteContext site)
       }
     };
 
-    if (PhoneNumber.Normalize(settings.Phone ?? settings.WhatsApp) is { } phone) clinic["telephone"] = $"+{phone}";
+    string?[] numbers = [settings.Phone ?? settings.WhatsApp, settings.SecondPhone];
+    var phones = numbers.Select(PhoneNumber.Normalize).OfType<string>().Select(number => JsonValue.Create($"+{number}")).ToArray();
+    if (phones.Length > 0) clinic["telephone"] = phones.Length == 1 ? phones[0] : new JsonArray(phones);
     if (settings is { Latitude: { } latitude, Longitude: { } longitude })
     {
       clinic["geo"] = new JsonObject
@@ -190,6 +207,13 @@ public class StructuredData(SiteContext site)
     if (sameAs.Length > 0) clinic["sameAs"] = new JsonArray(sameAs);
     return clinic;
   }
+
+  private JsonArray Areas() => new([.. site.Areas.Select(name => new JsonObject
+  {
+    ["@type"] = "Place",
+    ["name"] = name,
+    ["containedInPlace"] = City()
+  })]);
 
   private JsonObject City() => new()
   {

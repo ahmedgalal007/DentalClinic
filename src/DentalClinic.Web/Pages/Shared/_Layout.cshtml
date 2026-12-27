@@ -3,8 +3,8 @@
     var settings = await Site.GetSettingsAsync();
     var treatments = await Site.GetTreatmentsAsync();
     var title = info.Title.Contains(Site.ClinicName) ? info.Title : $"{info.Title} | {Site.ClinicName}";
-    var whatsApp = Site.WhatsAppUrl(settings, info.WhatsAppText) ?? Site.To(Paths.Contact);
-    var call = SiteContext.CallUrl(settings) ?? Site.To(Paths.Contact);
+    var whatsApp = Site.WhatsAppUrl(settings, info.WhatsAppText);
+    var call = SiteContext.CallUrl(settings);
     var otherLanguage = info.HasOtherLanguage ? Site.Path : Paths.Home;
     var picture = Site.BaseUrl + (info.Picture ?? Paths.SharePicture);
     string? Current(string path) => Site.Path == path ? "page" : null;
@@ -69,6 +69,7 @@
                 {
                     <a href="@Site.To("/" + treatment.Slug)">@Site.Text(treatment).Name</a>
                 }
+                <a href="@Site.To(Paths.Videos)">@Site.T("حالات بالفيديو", "Case videos")</a>
                 <a href="@Site.To(Paths.Articles)">@Site.T("المقالات", "Articles")</a>
                 <a href="@Site.To(Paths.Privacy)">@Site.T("الخصوصية", "Privacy")</a>
             </nav>
@@ -76,8 +77,15 @@
         </div>
     </footer>
     <div class="quick-contact">
-        <a class="button solid" href="@whatsApp">@Site.T("واتساب", "WhatsApp")</a>
-        <a class="button" href="@call">@Site.T("اتصال", "Call")</a>
+        @if (whatsApp is not null)
+        {
+            <a class="button solid" href="@whatsApp">@Site.T("واتساب", "WhatsApp")</a>
+        }
+        @if (call is not null || whatsApp is null)
+        {
+            <a class="button @(whatsApp is null ? "solid" : "")" href="@(call ?? Site.To(Paths.Contact))">@Site.T("اتصل للحجز", "Call to book")</a>
+        }
     </div>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

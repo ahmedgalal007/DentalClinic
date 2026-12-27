@@ -15,6 +15,7 @@ public class ClinicDb(DbContextOptions<ClinicDb> options) : IdentityUserContext<
   public DbSet<ClinicSettings> Settings => Set<ClinicSettings>();
   public DbSet<Treatment> Treatments => Set<Treatment>();
   public DbSet<Case> Cases => Set<Case>();
+  public DbSet<CaseVideo> Videos => Set<CaseVideo>();
   public DbSet<Article> Articles => Set<Article>();
   public DbSet<Photo> Photos => Set<Photo>();
   public DbSet<Booking> Bookings => Set<Booking>();

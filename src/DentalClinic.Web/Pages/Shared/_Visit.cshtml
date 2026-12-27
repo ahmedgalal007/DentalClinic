@@ -3,7 +3,7 @@
     // The model says whether this is the page's own subject, and not its last section.
     var settings = await Site.GetSettingsAsync();
     var address = Site.T(settings.AddressAr ?? "", settings.AddressEn ?? "");
-    var heading = Site.T("زورنا في الحي السابع", "Visit us in the 7th District");
+    var heading = Site.T("زورنا في العصافرة بحري", "Visit us in Asafra Bahri");
 }
 <section id="visit" class="visit blue">
     <div class="wrap columns">
@@ -23,7 +23,11 @@
                     {
                         @(address + Site.T("، ", ", "))
                     }
-                    @Site.T("الحي السابع، مدينة 6 أكتوبر، الجيزة", "7th District, 6th of October City, Giza")
+                    @Site.T("العصافرة بحري، الإسكندرية", "Asafra Bahri, Alexandria")
+                    @if (Site.T(settings.LandmarkAr ?? "", settings.LandmarkEn ?? "") is { Length: > 0 } landmark)
+                    {
+                        <div>@landmark</div>
+                    }
                 </dd>
                 @if (settings.WorkingDays.Count > 0)
                 {
@@ -39,7 +43,14 @@
                 @if (SiteContext.CallUrl(settings) is { } call)
                 {
                     <dt>@Site.T("الهاتف", "Phone")</dt>
-                    <dd><a href="@call" dir="ltr">@settings.Phone</a></dd>
+                    <dd>
+                        <a href="@call" dir="ltr">@settings.Phone</a>
+                        @if (SiteContext.CallUrl(settings.SecondPhone) is { } second)
+                        {
+                            <br>
+                            <a href="@second" dir="ltr">@settings.SecondPhone</a>
+                        }
+                    </dd>
                 }
                 @if (Site.WhatsAppUrl(settings) is { } whatsApp)
                 {
@@ -47,7 +58,7 @@
                     <dd><a href="@whatsApp" dir="ltr">@settings.WhatsApp</a></dd>
                 }
             </dl>
-            <p>@Site.T("العيادة قريبة من سكان الأحياء الثامن والتاسع والعاشر والحادي عشر.", "The clinic is close to the 8th, 9th, 10th and 11th Districts.")</p>
+            <p>@Site.T($"نرحب بالمرضى من {string.Join(" و", Site.Areas)}.", $"We welcome patients from {string.Join(", ", Site.Areas[..^1])} and {Site.Areas[^1]}.")</p>
             <partial name="_ContactButtons" />
         </div>
         @if (settings.EntrancePhotoId is { } photo)

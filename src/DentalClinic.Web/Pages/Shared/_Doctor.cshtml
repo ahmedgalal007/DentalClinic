@@ -19,7 +19,13 @@
             {
                 <h2><a href="@Site.To(Paths.Doctor)">@Site.DoctorName</a></h2>
             }
-            <p class="lead">@Site.T($"{Site.DoctorTitle}. نبدأ بالكشف، ثم نشرح لك الحلول الممكنة قبل العلاج.", $"{Site.DoctorTitle}. We start with an examination, then explain the possible solutions before any treatment.")</p>
+            <ul class="titles">
+                @foreach (var title in Site.DoctorTitles)
+                {
+                    <li>@title</li>
+                }
+            </ul>
+            <p>@Site.T("نبدأ بالكشف، ثم نشرح لك الحلول الممكنة قبل العلاج.", "We start with an examination, then explain the possible solutions before any treatment.")</p>
             <dl>
                 @if (degrees.Length > 0)
                 {

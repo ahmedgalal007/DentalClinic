@@ -1,0 +1,54 @@
+@page "/videos/{id:int}"
+@model VideoPageModel
+@{
+    var info = PageDetails.Of(ViewData);
+    var video = Model.Video;
+    var title = Site.IsEnglish ? video.TitleEn! : video.TitleAr;
+    var summary = Site.IsEnglish ? video.SummaryEn! : video.SummaryAr;
+    info.Title = title;
+    info.Description = summary;
+    info.HasOtherLanguage = video.HasEnglish;
+    info.Picture = Paths.Photo(video.CoverPhotoId);
+    var trail = new List<(string Name, string Path)>
+    {
+        (Site.T("الرئيسية", "Home"), Paths.Home),
+        (Site.T("حالات بالفيديو", "Case videos"), Paths.Videos),
+        (title, Paths.Video(video.Id))
+    };
+    var page = Schema.Page("WebPage", title, summary);
+    page["mainEntity"] = Schema.Video(video, title, summary);
+    info.Data.Add(page);
+    info.Data.Add(Schema.Trail(trail));
+    var treatment = (await Site.GetTreatmentsAsync()).Find(t => t.Slug == video.TreatmentSlug);
+}
+<section class="treatment-top blue">
+    <div class="wrap">
+        <partial name="_Trail" model="trail" />
+        @* Google lists a video only when its page shows the player without a click. *@
+        <iframe class="player @(video.IsUpright ? "upright" : "")" src="@YouTubeAddress.Player(video.YouTubeId)" title="@title" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</section>
+<section>
+    <div class="wrap columns">
+        <div class="wide">
+            <h1>@title</h1>
+            <p class="lead">@summary</p>
+            <p>@Site.T("وافق المريض على نشر هذا الفيديو. النتيجة تختلف من شخص لآخر.", "The patient agreed to publish this video. Results differ from person to person.")</p>
+            @if (treatment is not null)
+            {
+                <p><a href="@Site.To("/" + treatment.Slug)">@Site.T("اقرأ عن", "Read about"): @Site.Text(treatment).Name</a></p>
+            }
+        </div>
+        <div><partial name="_ContactButtons" /></div>
+    </div>
+</section>
+@if (Model.Others.Count > 0)
+{
+    <section class="mist">
+        <div class="wrap">
+            <h2>@Site.T("فيديوهات أخرى", "Other videos")</h2>
+            <partial name="_Videos" model="Model.Others" />
+        </div>
+    </section>
+}
+<partial name="_Visit" model="false" />

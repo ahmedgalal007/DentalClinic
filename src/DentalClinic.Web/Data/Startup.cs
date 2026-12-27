@@ -12,7 +12,7 @@ public static class Startup
     var db = scope.ServiceProvider.GetRequiredService<ClinicDb>();
     await db.Database.MigrateAsync();
 
-    if (!await db.Settings.AnyAsync()) db.Settings.Add(new() { HomeAr = FirstTexts.HomeAr, HomeEn = FirstTexts.HomeEn });
+    if (!await db.Settings.AnyAsync()) db.Settings.Add(FirstTexts.Settings);
     if (!await db.Treatments.AnyAsync()) db.Treatments.AddRange(FirstTexts.Treatments);
     await db.SaveChangesAsync();
 
