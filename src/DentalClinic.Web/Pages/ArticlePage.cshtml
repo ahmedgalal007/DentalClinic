@@ -1,0 +1,52 @@
+@page "/articles/{slug}"
+@model ArticlePageModel
+@{
+    var info = PageDetails.Of(ViewData);
+    var article = Model.Article;
+    var title = Site.IsEnglish ? article.TitleEn! : article.TitleAr;
+    var summary = (Site.IsEnglish ? article.SummaryEn : article.SummaryAr) ?? "";
+    info.Title = title;
+    info.Description = summary;
+    info.HasOtherLanguage = article.HasEnglish;
+    // Staff can look at a draft before it is public.
+    info.IsHidden = article.PublishedAt is null;
+    if (article.PhotoId is { } id) info.Picture = Paths.Photo(id);
+
+    var trail = new List<(string Name, string Path)>
+    {
+        (Site.T("الرئيسية", "Home"), Paths.Home),
+        (Site.T("المقالات", "Articles"), Paths.Articles),
+        (title, $"{Paths.Articles}/{article.Slug}")
+    };
+    if (article.PublishedAt is not null)
+    {
+        info.Data.Add(Schema.Article(article, title, summary));
+        info.Data.Add(Schema.Doctor(await Site.GetSettingsAsync()));
+        info.Data.Add(Schema.Trail(trail));
+    }
+}
+<article class="reading">
+    <header class="blue">
+        <div class="wrap">
+            <partial name="_Trail" model="trail" />
+            <h1>@title</h1>
+            <p class="lead">@summary</p>
+            <p>
+                <a href="@Site.To(Paths.Doctor)">@Site.DoctorName</a>
+                @if (article.PublishedAt is { } published)
+                {
+                    <time datetime="@published.ToString("yyyy-MM-dd")">@published.ToString("d MMMM yyyy")</time>
+                }
+            </p>
+        </div>
+    </header>
+    <div class="wrap">
+        @if (article.PhotoId is { } photo)
+        {
+            <img src="@Paths.Photo(photo)" srcset="@Paths.SmallPhoto(photo) 720w, @Paths.Photo(photo) 1600w" sizes="(max-width: 860px) 100vw, 760px" alt="">
+        }
+        @* HtmlCleaner has cleaned it when it was saved. *@
+        @Html.Raw(Site.IsEnglish ? article.BodyEn : article.BodyAr)
+    </div>
+</article>
+<partial name="_Visit" model="false" />

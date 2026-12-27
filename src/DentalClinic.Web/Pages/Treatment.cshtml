@@ -1,0 +1,134 @@
+@page "/{**slug}"
+@model TreatmentModel
+@{
+    var info = PageDetails.Of(ViewData);
+    var settings = await Site.GetSettingsAsync();
+    var treatment = Model.Treatment;
+    var text = Site.Text(treatment);
+    info.Title = text.Heading;
+    info.Description = text.SearchDescription;
+    info.WhatsAppText = Site.T($"السلام عليكم، أريد الاستفسار عن {text.Name}.", $"Hello, I would like to ask about: {text.Name}.");
+    // Medical advice shouldn't reach patients through search before the doctor has read it.
+    info.IsHidden = treatment.ReviewedOn is null;
+
+    var trail = new List<(string Name, string Path)> { (Site.T("الرئيسية", "Home"), Paths.Home) };
+    if (Model.Parent is { } parent) trail.Add((Site.Text(parent).Name, "/" + parent.Slug));
+    trail.Add((text.Name, "/" + treatment.Slug));
+
+    var page = Schema.Page("WebPage", text.Heading, text.SearchDescription);
+    if (treatment.ReviewedOn is { } reviewed) page["lastReviewed"] = reviewed.ToString("yyyy-MM-dd");
+    info.Data.Add(page);
+    info.Data.Add(Schema.Service(text));
+    info.Data.Add(Schema.Trail(trail));
+}
+<section class="treatment-top blue">
+    <div class="wrap columns">
+        <div class="wide">
+            <partial name="_Trail" model="trail" />
+            <h1>@text.Heading.Replace("6 أكتوبر", "6\u00a0أكتوبر")</h1>
+            <p class="lead">@text.Summary</p>
+            <partial name="_ContactButtons" />
+        </div>
+        <div class="picture">
+            @if (treatment.Slug == "dental-implants")
+            {
+                <partial name="_ImplantParts" />
+            }
+            else
+            {
+                <partial name="_Drawing" model="treatment.Slug" />
+            }
+        </div>
+    </div>
+</section>
+@if (Model.Children.Count > 0)
+{
+    <section class="children">
+        <div class="wrap">
+            @foreach (var child in Model.Children)
+            {
+                <a href="@Site.To("/" + child.Slug)"><strong>@Site.Text(child).Name</strong><span>@Site.Text(child).Summary</span></a>
+            }
+        </div>
+    </section>
+}
+<section class="peach">
+    <div class="wrap">
+        <h2>@Site.T("خطوات العلاج", "The steps")</h2>
+        <p>@Site.T("المدة تختلف حسب حالتك، وتعرف خطتك بعد الكشف.", "How long it takes depends on your case. You get your plan after the examination.")</p>
+        <ol class="steps">
+            @foreach (var step in text.Steps)
+            {
+                <li><strong>@step.Title</strong>@step.Text</li>
+            }
+        </ol>
+    </div>
+</section>
+<section>
+    <div class="wrap columns">
+        <div>
+            <h2>@Site.T("هل يناسبك هذا العلاج؟", "Does it suit you?")</h2>
+            <p>@Site.T("يحدد الطبيب ذلك بعد الكشف. هذه النقاط تساعدك على تجهيز أسئلتك.", "The dentist decides after the examination. These points help you prepare your questions.")</p>
+        </div>
+        <div>
+            <h3>@Site.T("يناسبك غالبًا إذا", "It usually suits you if")</h3>
+            <ul>
+                @foreach (var point in text.GoodFor)
+                {
+                    <li>@point</li>
+                }
+            </ul>
+        </div>
+        <div>
+            <h3>@Site.T("أخبر الطبيب أولًا إذا", "Tell the dentist first if")</h3>
+            <ul>
+                @foreach (var point in text.TellFirst)
+                {
+                    <li>@point</li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>
+@if (text.Compare.Count > 0)
+{
+    <section class="mist">
+        <div class="wrap">
+            <h2>@Site.T("الزراعة أم الكوبري أم الطقم الجزئي؟", "Implant, bridge or partial denture?")</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <td></td>
+                        <th scope="col">@Site.T("الزراعة", "Implant")</th>
+                        <th scope="col">@Site.T("الكوبري", "Bridge")</th>
+                        <th scope="col">@Site.T("الطقم الجزئي", "Partial denture")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in text.Compare)
+                    {
+                        <tr><th scope="row">@row.Label</th><td>@row.Implant</td><td>@row.Bridge</td><td>@row.PartialDenture</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+@if (Model.Cases.Count > 0)
+{
+    <section>
+        <div class="wrap">
+            <h2>@Site.T("حالات من العيادة، قبل وبعد", "Cases from the clinic, before and after")</h2>
+            <p>@Site.T("صور لمرضى وافقوا على نشرها. النتيجة تختلف من شخص لآخر.", "Photos of patients who agreed to publish them. Results differ from person to person.")</p>
+            <partial name="_Cases" model="Model.Cases" />
+        </div>
+    </section>
+}
+<section>
+    @await Html.PartialAsync("_Faqs", (Site.T("أسئلة شائعة", "Common questions"), text.Faqs))
+    @if (treatment.ReviewedOn is { } date)
+    {
+        <p class="wrap reviewed">@Site.T("راجع هذه الصفحة", "Reviewed by") <a href="@Site.To(Paths.Doctor)">@Site.DoctorName</a>@Site.T("، ", ", ")<time datetime="@date.ToString("yyyy-MM-dd")">@date.ToString("d MMMM yyyy")</time></p>
+    }
+</section>
+<partial name="_Visit" model="false" />

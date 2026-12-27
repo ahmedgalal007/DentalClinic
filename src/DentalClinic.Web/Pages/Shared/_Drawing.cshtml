@@ -1,0 +1,63 @@
+@* The drawing of a treatment. It fills its box from edge to edge, so that drawings side by side share one gum line. *@
+@model string
+<svg viewBox="0 -30 320 340" aria-hidden="true">
+@switch (Model)
+{
+    case "dental-implants":
+        <g>
+<defs><linearGradient id="m1" x1="0" x2="1"><stop offset="0" stop-color="#f4f6fb"></stop><stop offset="1" stop-color="#8b94b5"></stop></linearGradient></defs>
+<rect x="-1" y="172" width="322" height="140" fill="#f2938a"></rect><path d="M-1 224H321V312H-1Z" fill="#ffd9c0"></path>
+<path d="M126 196H194L186 280Q160 312 134 280Z" fill="url(#m1)"></path>
+<path d="M120 208L200 216M122 226L198 234M125 244L195 252M129 262L191 270M134 280L186 286" stroke="#5d678f" stroke-width="6" stroke-linecap="round"></path>
+<path d="M138 172H182L190 197H130Z" fill="#c3c9de"></path>
+<path d="M98 100C98 72 118 66 136 78C148 86 172 86 184 78C202 66 222 72 222 100C222 130 212 150 206 176Q160 188 114 176C108 150 98 130 98 100Z" fill="#fffdf6"></path>
+<path d="M184 78C202 66 222 72 222 100C222 130 212 150 206 176Q190 181 172 182C196 150 200 110 184 78Z" fill="#d5daf0"></path>
+        </g>
+        break;
+    case "dental-crowns":
+        <g>
+<rect x="-1" y="172" width="322" height="140" fill="#f2938a"></rect><path d="M-1 224H321V312H-1Z" fill="#ffd9c0"></path>
+<path d="M116 174C116 220 122 266 132 288C140 298 147 288 149 262C151 235 155 224 160 224C165 224 169 235 171 262C173 288 180 298 188 288C198 266 204 220 204 174Z" fill="#f3e2b8"></path>
+<path d="M128 126Q130 112 160 114Q190 112 192 126L202 176H118Z" fill="#f3e2b8"></path><path d="M176 113Q190 113 192 126L202 176H180Z" fill="#dcc48c"></path>
+<g transform="translate(0 -78)"><path d="M98 100C98 72 118 66 136 78C148 86 172 86 184 78C202 66 222 72 222 100C222 130 212 150 206 174Q160 188 114 174C108 150 98 130 98 100Z" fill="#fffdf6"></path>
+<path d="M184 78C202 66 222 72 222 100C222 130 212 150 206 174Q190 180 172 181C196 150 200 110 184 78Z" fill="#d5daf0"></path><path d="M124 174Q160 158 196 174Q160 184 124 174Z" fill="#7d88b8"></path></g>
+        </g>
+        break;
+    case "dental-bridges":
+        <g>
+<rect x="-1" y="172" width="322" height="140" fill="#f2938a"></rect><path d="M-1 224H321V312H-1Z" fill="#ffd9c0"></path>
+<path d="M38 172C38 220 48 268 62 288C76 268 88 220 88 172ZM232 172C232 220 244 268 258 288C272 268 282 220 282 172Z" fill="#f3e2b8"></path>
+<path d="M18 104C18 82 34 76 48 86Q62 94 76 86C92 76 106 82 110 102C114 82 130 76 144 86Q160 94 174 86C190 76 206 82 210 102C214 82 230 76 244 86Q258 94 272 86C288 76 302 82 302 104C302 130 294 152 288 175Q258 184 230 175L222 146Q210 134 202 146L192 164Q160 176 128 164L118 146Q110 134 98 146L92 175Q62 184 32 175C26 152 18 130 18 104Z" fill="#fffdf6"></path>
+<path d="M76 86C92 76 106 82 110 102Q112 126 98 146L92 175Q80 179 70 179C92 146 92 112 76 86ZM174 86C190 76 206 82 210 102Q212 126 202 146L192 164Q180 169 168 170C190 142 190 112 174 86ZM272 86C288 76 302 82 302 104C302 130 294 152 288 175Q276 179 264 179C288 146 288 112 272 86Z" fill="#d5daf0"></path>
+        </g>
+        break;
+    case "dentures":
+    case "dentures/complete":
+        <g>
+<path d="M-1 172Q160 150 321 172V312H-1Z" fill="#f2938a"></path><path d="M-1 224H321V312H-1Z" fill="#ffd9c0"></path>
+<path d="M24 96Q160 60 296 96L300 160Q160 118 20 160Z" fill="#d9655f"></path><path d="M20 160Q160 118 300 160L299 146Q160 104 21 146Z" fill="#b94a49"></path>
+<path d="M30 60Q46 48 62 54L66 100Q48 112 32 106ZM66 48Q82 38 98 43L100 92Q84 102 69 98ZM102 38Q120 28 136 34L137 86Q119 96 104 91ZM140 32Q160 24 180 32L179 86Q160 95 141 86ZM184 34Q200 28 218 38L216 91Q201 96 183 86ZM222 43Q238 38 254 48L251 98Q236 102 220 92ZM258 54Q274 48 290 60L288 106Q272 112 254 100Z" fill="#fffdf6"></path>
+<path d="M54 52L62 54L66 100L56 106ZM90 42L98 43L100 92L91 98ZM128 32L136 34L137 86L128 92ZM171 28L180 32L179 86L170 91ZM209 32L218 38L216 91L207 94ZM246 43L254 48L251 98L242 101ZM282 54L290 60L288 106L279 109Z" fill="#d5daf0"></path>
+        </g>
+        break;
+    case "dentures/partial":
+        <g>
+<rect x="-1" y="172" width="322" height="140" fill="#f2938a"></rect><path d="M-1 224H321V312H-1Z" fill="#ffd9c0"></path>
+<path d="M34 172C34 220 44 268 58 288C72 268 84 220 84 172ZM236 172C236 220 248 268 262 288C276 268 286 220 286 172Z" fill="#f3e2b8"></path>
+<path d="M96 152Q160 138 224 152L228 182Q160 170 92 182Z" fill="#d9655f"></path>
+<path d="M106 92Q124 80 156 92L154 156Q132 150 112 156ZM164 92Q192 80 214 92L208 156Q188 150 166 156Z" fill="#fffdf6"></path><path d="M144 87L156 92L154 156L140 153ZM202 86L214 92L208 156L194 153Z" fill="#d5daf0"></path>
+<path d="M14 104C14 82 30 76 44 86Q58 94 72 86C88 76 102 82 102 104C102 130 94 152 88 175Q58 184 28 175C22 152 14 130 14 104ZM218 104C218 82 234 76 248 86Q262 94 276 86C292 76 306 82 306 104C306 130 298 152 292 175Q262 184 232 175C226 152 218 130 218 104Z" fill="#fffdf6"></path>
+<path d="M72 86C88 76 102 82 102 104C102 130 94 152 88 175Q76 179 64 179C88 146 88 112 72 86ZM276 86C292 76 306 82 306 104C306 130 298 152 292 175Q280 179 268 179C292 146 292 112 276 86Z" fill="#d5daf0"></path>
+<path d="M96 160Q60 146 40 150M224 160Q260 146 280 150" fill="none" stroke="#8b94b5" stroke-width="6" stroke-linecap="round"></path>
+        </g>
+        break;
+    default:
+        <g>
+<rect x="-1" y="172" width="322" height="140" fill="#f2938a"></rect><path d="M-1 224H321V312H-1Z" fill="#ffd9c0"></path>
+<path d="M112 172C112 220 120 268 130 290C138 298 146 288 148 262C150 236 155 224 160 224C165 224 170 236 172 262C174 288 182 298 190 290C200 268 208 220 208 172Z" fill="#f3e2b8"></path>
+<path d="M98 100C98 72 118 66 136 78C148 86 172 86 184 78C202 66 222 72 222 100C222 130 212 150 206 176Q160 188 114 176C108 150 98 130 98 100Z" fill="#fffdf6"></path>
+<path d="M184 78C202 66 222 72 222 100C222 130 212 150 206 176Q190 181 172 182C196 150 200 110 184 78Z" fill="#d5daf0"></path>
+        </g>
+        break;
+}
+</svg>

@@ -1,0 +1,10 @@
+@* Where the page is in the site. The last step is the page itself. *@
+@model List<(string Name, string Path)>
+<nav class="trail" aria-label="@Site.T("مسار الصفحة", "Breadcrumb")">
+    @foreach (var (name, path) in Model.SkipLast(1))
+    {
+        <a href="@Site.To(path)">@name</a>
+        <span aria-hidden="true">/</span>
+    }
+    <span aria-current="page">@Model[^1].Name</span>
+</nav>

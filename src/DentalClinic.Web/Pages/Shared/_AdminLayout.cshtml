@@ -1,0 +1,46 @@
+@{
+    var path = Context.Request.Path.Value!.TrimEnd('/').ToLowerInvariant();
+    (string Address, string Name)[] pages =
+    [
+        ("/admin", "الرئيسية"), ("/admin/bookings", "الحجوزات"), ("/admin/clinic", "بيانات العيادة"), ("/admin/home", "نصوص الصفحة الرئيسية"),
+        ("/admin/treatments", "العلاجات"), ("/admin/cases", "قبل وبعد"), ("/admin/articles", "المقالات"), ("/admin/password", "كلمة المرور")
+    ];
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>@ViewData["Title"] | إدارة الموقع</title>
+    <link rel="icon" href="~/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true">
+</head>
+<body class="admin">
+    <a class="skip" href="#content">انتقل إلى المحتوى</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <header>
+            <strong>إدارة الموقع</strong>
+            <nav aria-label="صفحات الإدارة">
+                @foreach (var (address, name) in pages)
+                {
+                    <a href="@address" aria-current="@(path == address ? "page" : null)">@name</a>
+                }
+            </nav>
+            <a href="/">عرض الموقع</a>
+            <form method="post" asp-antiforgery="true" action="/admin/signin?handler=out"><button class="plain">خروج</button></form>
+        </header>
+    }
+    <main id="content">
+        <h1>@ViewData["Title"]</h1>
+        @if (TempData["Saved"] is string saved)
+        {
+            <p class="saved" role="status">@saved</p>
+        }
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

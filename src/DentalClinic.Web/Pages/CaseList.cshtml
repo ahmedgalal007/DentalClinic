@@ -1,0 +1,26 @@
+@page "/cases"
+@model CaseListModel
+@{
+    var info = PageDetails.Of(ViewData);
+    info.Title = Site.T("حالات أسنان قبل وبعد في 6 أكتوبر", "Dental cases before and after in 6th of October");
+    info.Description = Site.T(
+        "صور قبل وبعد لحالات تيجان وكباري وأطقم وزراعة أسنان من عيادة د. محمد جلال في الحي السابع بمدينة 6 أكتوبر.",
+        "Before and after photos of crowns, bridges, dentures and implants from Dr. Mohamed Galal's clinic in 6th of October City.");
+    info.IsHidden = Model.Cases.Count == 0;
+    info.Data.Add(Schema.Page("CollectionPage", info.Title, info.Description));
+}
+<section>
+    <div class="wrap">
+        <h1>@Site.T("حالات من العيادة، قبل وبعد", "Cases from the clinic, before and after")</h1>
+        @if (Model.Cases.Count == 0)
+        {
+            <p class="lead">@Site.T("نجهز صور الحالات الآن. راسلنا على واتساب لتسأل عن حالة تشبه حالتك.", "We are preparing the photos. Message us on WhatsApp to ask about a case like yours.")</p>
+        }
+        else
+        {
+            <p class="lead">@Site.T("صور لمرضى وافقوا على نشرها. النتيجة تختلف من شخص لآخر.", "Photos of patients who agreed to publish them. Results differ from person to person.")</p>
+            <partial name="_Cases" model="Model.Cases" />
+        }
+    </div>
+</section>
+<partial name="_Visit" model="false" />

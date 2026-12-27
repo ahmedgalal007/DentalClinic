@@ -1,0 +1,57 @@
+@page
+@model BookingsModel
+@{ ViewData["Title"] = "الحجوزات"; }
+<div asp-validation-summary="All" class="problem" role="alert"></div>
+@foreach (var (heading, bookings) in Model.Groups)
+{
+    <h2>@heading</h2>
+    @if (bookings.Count == 0)
+    {
+        <p>لا يوجد.</p>
+    }
+    else
+    {
+        <ul class="rows">
+            @foreach (var booking in bookings)
+            {
+                <li>
+                    <div>
+                        <strong>@booking.Name</strong>
+                        @if (booking.StartsAt is { } start)
+                        {
+                            @:@Site.Date(DateOnly.FromDateTime(start)) @Site.Time(TimeOnly.FromDateTime(start))
+                        }
+                        else
+                        {
+                            @:بلا موعد بعد
+                        }
+                        <small>
+                            <a href="tel:@booking.Phone" dir="ltr">@booking.Phone</a>
+                            <a href="https://wa.me/@booking.Phone.TrimStart('+')">واتساب</a>
+                            @Model.TreatmentName(booking)
+                            @booking.Note
+                        </small>
+                        <small>وصل @Clinic.ToLocal(booking.CreatedAt).ToString("d MMMM، h:mm tt")</small>
+                    </div>
+                    <form method="post">
+                        <input type="hidden" name="id" value="@booking.Id">
+                        @if (booking.Status == BookingStatus.New)
+                        {
+                            <input type="datetime-local" name="startsAt" value="@booking.StartsAt?.ToString("yyyy-MM-ddTHH:mm")" aria-label="الموعد" required>
+                            <button class="button" asp-page-handler="Confirm">تأكيد</button>
+                        }
+                        @if (booking.Status != BookingStatus.Cancelled)
+                        {
+                            <button class="plain" asp-page-handler="Cancel" formnovalidate>إلغاء الموعد</button>
+                        }
+                        else
+                        {
+                            <span>ملغي</span>
+                        }
+                        <button class="plain danger" asp-page-handler="Delete" formnovalidate>حذف البيانات</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+}

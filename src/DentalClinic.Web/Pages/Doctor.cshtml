@@ -1,0 +1,23 @@
+@page "/dr-mohamed-galal"
+@{
+    var info = PageDetails.Of(ViewData);
+    var settings = await Site.GetSettingsAsync();
+    info.Title = Site.T("د. محمد جلال، استشاري زراعة وعلاج الأسنان في 6 أكتوبر", "Dr. Mohamed Galal, consultant in dental implants and treatment");
+    info.Description = Site.T(
+        "تعرّف على د. محمد جلال، استشاري زراعة وعلاج الأسنان في الحي السابع بمدينة 6 أكتوبر، والعلاجات التي يقدمها في العيادة.",
+        "Meet Dr. Mohamed Galal, consultant in dental implants and treatment in the 7th District, 6th of October City, and the treatments at the clinic.");
+    var page = Schema.Page("ProfilePage", info.Title, info.Description);
+    page["mainEntity"] = Schema.Doctor(settings);
+    info.Data.Add(page);
+}
+<partial name="_Doctor" model="true" />
+<section class="children">
+    <div class="wrap">
+        <h2>@Site.T("العلاجات في العيادة", "Treatments at the clinic")</h2>
+        @foreach (var treatment in await Site.GetTreatmentsAsync())
+        {
+            <a href="@Site.To("/" + treatment.Slug)"><strong>@Site.Text(treatment).Name</strong><span>@Site.Text(treatment).Summary</span></a>
+        }
+    </div>
+</section>
+<partial name="_Visit" model="false" />

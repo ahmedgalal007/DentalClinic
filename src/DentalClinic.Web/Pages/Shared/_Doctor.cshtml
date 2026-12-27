@@ -1,0 +1,42 @@
+@* The model says whether this is the page's own subject, and not a section of the home page. *@
+@model bool
+@{
+    var settings = await Site.GetSettingsAsync();
+    var degrees = Site.T(settings.DegreesAr ?? "", settings.DegreesEn ?? "");
+}
+<section id="doctor" class="peach">
+    <div class="wrap columns middle">
+        @if (settings.DoctorPhotoId is { } photo)
+        {
+            <img class="portrait" src="@Paths.Photo(photo)" srcset="@Paths.SmallPhoto(photo) 720w, @Paths.Photo(photo) 1600w" sizes="(max-width: 860px) 100vw, 480px" loading="@(Model ? "eager" : "lazy")" alt="@Site.DoctorName">
+        }
+        <div class="wide">
+            @if (Model)
+            {
+                <h1>@Site.DoctorName</h1>
+            }
+            else
+            {
+                <h2><a href="@Site.To(Paths.Doctor)">@Site.DoctorName</a></h2>
+            }
+            <p class="lead">@Site.T($"{Site.DoctorTitle}. نبدأ بالكشف، ثم نشرح لك الحلول الممكنة قبل العلاج.", $"{Site.DoctorTitle}. We start with an examination, then explain the possible solutions before any treatment.")</p>
+            <dl>
+                @if (degrees.Length > 0)
+                {
+                    <dt>@Site.T("المؤهلات", "Degrees")</dt>
+                    <dd>@degrees</dd>
+                }
+                @if (settings.YearsOfExperience is { } years)
+                {
+                    <dt>@Site.T("سنوات الخبرة", "Years of experience")</dt>
+                    <dd>@years</dd>
+                }
+                @if (!string.IsNullOrWhiteSpace(settings.SyndicateNumber))
+                {
+                    <dt>@Site.T("القيد بالنقابة", "Syndicate registration")</dt>
+                    <dd>@settings.SyndicateNumber</dd>
+                }
+            </dl>
+        </div>
+    </div>
+</section>

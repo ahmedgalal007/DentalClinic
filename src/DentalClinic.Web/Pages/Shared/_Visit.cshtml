@@ -1,0 +1,65 @@
+@model bool
+@{
+    // The model says whether this is the page's own subject, and not its last section.
+    var settings = await Site.GetSettingsAsync();
+    var address = Site.T(settings.AddressAr ?? "", settings.AddressEn ?? "");
+    var heading = Site.T("زورنا في الحي السابع", "Visit us in the 7th District");
+}
+<section id="visit" class="visit blue">
+    <div class="wrap columns">
+        <div class="visit-text">
+            @if (Model)
+            {
+                <h1>@heading</h1>
+            }
+            else
+            {
+                <h2>@heading</h2>
+            }
+            <dl>
+                <dt>@Site.T("العنوان", "Address")</dt>
+                <dd>
+                    @if (address.Length > 0)
+                    {
+                        @(address + Site.T("، ", ", "))
+                    }
+                    @Site.T("الحي السابع، مدينة 6 أكتوبر، الجيزة", "7th District, 6th of October City, Giza")
+                </dd>
+                @if (settings.WorkingDays.Count > 0)
+                {
+                    <dt>@Site.T("المواعيد", "Hours")</dt>
+                    <dd>
+                        @* The Egyptian week starts on Saturday. *@
+                        @foreach (var day in settings.WorkingDays.OrderBy(d => ((int)d.Day + 1) % 7))
+                        {
+                            <div class="hours"><span>@Site.DayName(day.Day)</span> <span>@Site.T("من", "") @Site.Time(day.Opens) @Site.T("إلى", "to") @Site.Time(day.Closes)</span></div>
+                        }
+                    </dd>
+                }
+                @if (SiteContext.CallUrl(settings) is { } call)
+                {
+                    <dt>@Site.T("الهاتف", "Phone")</dt>
+                    <dd><a href="@call" dir="ltr">@settings.Phone</a></dd>
+                }
+                @if (Site.WhatsAppUrl(settings) is { } whatsApp)
+                {
+                    <dt>@Site.T("واتساب", "WhatsApp")</dt>
+                    <dd><a href="@whatsApp" dir="ltr">@settings.WhatsApp</a></dd>
+                }
+            </dl>
+            <p>@Site.T("العيادة قريبة من سكان الأحياء الثامن والتاسع والعاشر والحادي عشر.", "The clinic is close to the 8th, 9th, 10th and 11th Districts.")</p>
+            <partial name="_ContactButtons" />
+        </div>
+        @if (settings.EntrancePhotoId is { } photo)
+        {
+            <img class="entrance" src="@Paths.Photo(photo)" srcset="@Paths.SmallPhoto(photo) 720w, @Paths.Photo(photo) 1600w" sizes="(max-width: 860px) 100vw, 560px" loading="lazy" alt="@Site.T("مدخل العيادة", "The clinic's entrance")">
+        }
+        @if (Site.MapUrl(settings) is { } map)
+        {
+            <div class="map">
+                <iframe src="@map" loading="lazy" title="@Site.T("موقع العيادة على خرائط جوجل", "The clinic on Google Maps")"></iframe>
+                <a class="button" href="@Site.DirectionsUrl(settings)">@Site.T("الاتجاهات على خرائط جوجل", "Directions on Google Maps")</a>
+            </div>
+        }
+    </div>
+</section>

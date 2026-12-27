@@ -1,0 +1,25 @@
+@page "/articles"
+@model ArticleListModel
+@{
+    var info = PageDetails.Of(ViewData);
+    info.Title = Site.T("مقالات عن صحة الأسنان وعلاجها", "Articles about dental health and treatment");
+    info.Description = Site.T(
+        "إجابات بسيطة عن أسئلة المرضى في زراعة الأسنان والتيجان والكباري والأطقم من عيادة د. محمد جلال في 6 أكتوبر.",
+        "Simple answers to patients' questions about implants, crowns, bridges and dentures from Dr. Mohamed Galal's clinic.");
+    info.IsHidden = Model.Articles.Count == 0;
+    info.HasOtherLanguage = Site.IsEnglish || Model.HasEnglish;
+    info.Data.Add(Schema.Page("CollectionPage", info.Title, info.Description));
+}
+<section class="children">
+    <div class="wrap">
+        <h1>@Site.T("المقالات", "Articles")</h1>
+        @if (Model.Articles.Count == 0)
+        {
+            <p class="lead">@Site.T("لا توجد مقالات بعد.", "There are no articles yet.")</p>
+        }
+        @foreach (var article in Model.Articles)
+        {
+            <a href="@Site.To($"{Paths.Articles}/{article.Slug}")"><strong>@(Site.IsEnglish ? article.TitleEn : article.TitleAr)</strong><span>@(Site.IsEnglish ? article.SummaryEn : article.SummaryAr)</span></a>
+        }
+    </div>
+</section>

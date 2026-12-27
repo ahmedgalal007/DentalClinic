@@ -1,0 +1,44 @@
+@page "{id:int?}"
+@model ArticleModel
+@{ ViewData["Title"] = Model.Current is null ? "مقال جديد" : "تعديل مقال"; }
+<form class="form" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    <label>العنوان<input asp-for="Form.TitleAr" maxlength="110"></label>
+    <label>الملخص<small>جملة أو اثنتان. تظهر في نتائج البحث وتحت العنوان.</small><textarea asp-for="Form.SummaryAr" rows="2" maxlength="300"></textarea></label>
+    @if (Model.Current?.PublishedAt is null)
+    {
+        <label>الرابط<small>كلمات إنجليزية صغيرة بينها شرطة، مثل implant-aftercare. لا يتغير بعد النشر.</small><input asp-for="Form.Slug" dir="ltr" maxlength="80"></label>
+    }
+    @await Html.PartialAsync("_RichText", ("Form.BodyAr", "النص", Model.Form.BodyAr))
+    <div class="photo">
+        @if (Model.Current?.PhotoId is { } photo)
+        {
+            <img src="@Paths.SmallPhoto(photo)" alt="الصورة الحالية">
+        }
+        <label>صورة (اختياري)<input type="file" name="Form.Photo" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <h2>النسخة الإنجليزية (اختياري)</h2>
+    <label>العنوان بالإنجليزية<input asp-for="Form.TitleEn" dir="ltr" maxlength="110"></label>
+    <label>الملخص بالإنجليزية<textarea asp-for="Form.SummaryEn" rows="2" dir="ltr" maxlength="300"></textarea></label>
+    @await Html.PartialAsync("_RichText", ("Form.BodyEn", "النص بالإنجليزية", Model.Form.BodyEn))
+    <p class="hint">يظهر المقال باسم د. محمد جلال، فانشره بعد أن يقرأه.</p>
+    <div class="actions">
+        @if (Model.Current?.PublishedAt is null)
+        {
+            <button class="button solid" asp-page-handler="Publish">حفظ ونشر</button>
+            <button class="button">حفظ كمسودة</button>
+        }
+        else
+        {
+            <button class="button solid">حفظ</button>
+            <button class="button" asp-page-handler="Hide">حفظ وإخفاء من الموقع</button>
+        }
+        @if (Model.Current is not null)
+        {
+            <button class="plain danger" asp-page-handler="Delete" formnovalidate>حذف المقال</button>
+        }
+    </div>
+</form>
+@section Scripts {
+    <script type="module" src="~/js/rich-text-editor.js" asp-append-version="true"></script>
+}

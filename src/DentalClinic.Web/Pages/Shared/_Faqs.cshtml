@@ -1,0 +1,16 @@
+@model (string Heading, List<Line> Questions)
+@if (Model.Questions.Count > 0)
+{
+    <div class="wrap columns">
+        <h2>@Model.Heading</h2>
+        <div class="wide">
+            @foreach (var question in Model.Questions)
+            {
+                <details>
+                    <summary>@question.Title</summary>
+                    <p>@question.Text</p>
+                </details>
+            }
+        </div>
+    </div>
+}

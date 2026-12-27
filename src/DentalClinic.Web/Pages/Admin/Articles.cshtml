@@ -1,0 +1,14 @@
+@page
+@model ArticlesModel
+@{ ViewData["Title"] = "المقالات"; }
+<p><a class="button solid" href="/admin/article">مقال جديد</a></p>
+<ul class="rows">
+    @foreach (var article in Model.Articles)
+    {
+        <li>
+            <div><strong>@article.TitleAr</strong><small>@(article.PublishedAt is { } day ? $"نُشر {Clinic.ToLocal(day):d MMMM yyyy}" : "مسودة")</small></div>
+            <a href="/articles/@article.Slug">عرض</a>
+            <a href="/admin/article/@article.Id">تعديل</a>
+        </li>
+    }
+</ul>

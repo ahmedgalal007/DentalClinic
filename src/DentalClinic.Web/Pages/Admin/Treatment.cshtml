@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model TreatmentModel
+@{
+    ViewData["Title"] = Model.Name;
+    (string Heading, string Prefix, TreatmentModel.TextForm Form, string Direction)[] languages =
+        [("العربية", "Ar", Model.Ar, "rtl"), ("الإنجليزية", "En", Model.En, "ltr")];
+}
+<form class="form" method="post">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    @foreach (var (heading, prefix, form, direction) in languages)
+    {
+        <fieldset>
+            <legend>@heading</legend>
+            <label>الاسم<input name="@(prefix).Name" value="@form.Name" dir="@direction" maxlength="60" required></label>
+            <label>عنوان الصفحة<small>اذكر العلاج والمدينة كما يكتبهما المريض في البحث.</small><input name="@(prefix).Heading" value="@form.Heading" dir="@direction" maxlength="90" required></label>
+            <label>الملخص<textarea name="@(prefix).Summary" rows="3" dir="@direction" required>@form.Summary</textarea></label>
+            <label>الوصف في نتائج البحث<small>جملة أو اثنتان، حتى 160 حرفًا تقريبًا.</small><textarea name="@(prefix).SearchDescription" rows="2" dir="@direction" maxlength="300" required>@form.SearchDescription</textarea></label>
+            <label>الخطوات<small>سطر لكل خطوة: العنوان | النص</small><textarea name="@(prefix).Steps" rows="5" dir="@direction" required>@form.Steps</textarea></label>
+            <label>يناسبك غالبًا إذا<small>سطر لكل نقطة.</small><textarea name="@(prefix).GoodFor" rows="4" dir="@direction" required>@form.GoodFor</textarea></label>
+            <label>أخبر الطبيب أولًا إذا<small>سطر لكل نقطة.</small><textarea name="@(prefix).TellFirst" rows="4" dir="@direction" required>@form.TellFirst</textarea></label>
+            <label>جدول المقارنة (اختياري)<small>سطر لكل صف: السؤال | الزراعة | الكوبري | الطقم الجزئي</small><textarea name="@(prefix).Compare" rows="4" dir="@direction">@form.Compare</textarea></label>
+            <label>الأسئلة<small>سطر لكل سؤال: السؤال | الإجابة</small><textarea name="@(prefix).Faqs" rows="7" dir="@direction">@form.Faqs</textarea></label>
+        </fieldset>
+    }
+    <p class="hint">«حفظ مع موافقة الدكتور» يعني أن د. محمد قرأ النص بالعربية والإنجليزية ووافق عليه، ويظهر ذلك للزائر بتاريخ اليوم. إذا غيّرت النص وحفظته بدون موافقة، تخرج الصفحة من نتائج البحث حتى يراجعها.</p>
+    <div class="actions">
+        <button class="button solid" asp-page-handler="Approve">حفظ مع موافقة الدكتور</button>
+        <button class="button">حفظ بدون موافقة</button>
+    </div>
+</form>
