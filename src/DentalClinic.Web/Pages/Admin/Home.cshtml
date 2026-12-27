@@ -1,0 +1,12 @@
+@page
+@model HomeModel
+@{ ViewData["Title"] = "نصوص الصفحة الرئيسية"; }
+<p>سطر لكل عنصر، والعلامة | بين العنوان والنص.</p>
+<form class="form" method="post">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    <label>ابدأ من مشكلتك، بالعربية<textarea asp-for="NeedsAr" rows="7" required></textarea></label>
+    <label>ابدأ من مشكلتك، بالإنجليزية<textarea asp-for="NeedsEn" rows="7" dir="ltr" required></textarea></label>
+    <label>الأسئلة، بالعربية<textarea asp-for="FaqsAr" rows="9"></textarea></label>
+    <label>الأسئلة، بالإنجليزية<textarea asp-for="FaqsEn" rows="9" dir="ltr"></textarea></label>
+    <button class="button solid">حفظ</button>
+</form>

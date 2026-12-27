@@ -1,0 +1,18 @@
+@page "/privacy"
+@{
+    var info = PageDetails.Of(ViewData);
+    info.Title = Site.T("الخصوصية", "Privacy");
+    info.Description = Site.T("ما الذي تحفظه العيادة عند الحجز من الموقع، ولماذا، وكيف تطلب حذفه.", "What the clinic keeps when you book on this site, why, and how to have it deleted.");
+    info.Data.Add(Schema.Page("WebPage", info.Title, info.Description));
+}
+<article class="reading">
+    <div class="wrap">
+        <h1>@info.Title</h1>
+        <h2>@Site.T("عند الحجز", "When you book")</h2>
+        <p>@Site.T("نحفظ الاسم ورقم الهاتف والموعد والعلاج وما تكتبه في الملاحظات. نستخدمها لتأكيد موعدك والاستعداد له فقط، ولا يراها إلا العاملون في العيادة.", "We keep your name, phone number, time, treatment and anything you write in the notes. We use them only to confirm and prepare your appointment, and only the clinic's staff can see them.")</p>
+        <h2>@Site.T("عند التصفح", "When you browse")</h2>
+        <p>@Site.T("لا يستخدم الموقع أدوات تتبع أو إعلانات. خريطة جوجل المعروضة في الصفحات تأتي من جوجل، وتنطبق عليها سياسة خصوصيتها، وكذلك واتساب عندما تراسلنا.", "This site has no tracking or advertising. The map on its pages comes from Google and follows Google's privacy policy, and WhatsApp follows its own when you message us.")</p>
+        <h2>@Site.T("حذف بياناتك", "Deleting your data")</h2>
+        <p>@Site.T("راسل العيادة أو اتصل بها واطلب حذف بيانات الحجز.", "Message or call the clinic and ask for your booking details to be deleted.") <a href="@Site.To(Paths.Contact)">@Site.T("التواصل", "Contact")</a></p>
+    </div>
+</article>

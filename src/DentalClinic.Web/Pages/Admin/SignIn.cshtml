@@ -1,0 +1,9 @@
+@page
+@model SignInModel
+@{ ViewData["Title"] = "دخول الإدارة"; }
+<form class="form" method="post">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    <label>البريد الإلكتروني<input name="Email" type="email" value="@Model.Email" dir="ltr" autocomplete="username" required></label>
+    <label>كلمة المرور<input name="Password" type="password" dir="ltr" autocomplete="current-password" required></label>
+    <button class="button solid">دخول</button>
+</form>

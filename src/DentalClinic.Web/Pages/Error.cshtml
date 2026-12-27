@@ -1,0 +1,25 @@
+@page "/error/{status:int?}"
+@model ErrorModel
+@{
+    var info = PageDetails.Of(ViewData);
+    info.IsHidden = true;
+    info.HasOtherLanguage = false;
+    info.Title = Model.Status switch
+    {
+        404 => Site.T("الصفحة غير موجودة", "Page not found"),
+        429 => Site.T("محاولات كثيرة", "Too many attempts"),
+        _ => Site.T("حدث خطأ", "Something went wrong")
+    };
+}
+<article class="reading">
+    <div class="wrap">
+        <h1>@info.Title</h1>
+        <p class="lead">@(Model.Status switch
+        {
+            404 => Site.T("ربما تغيّر العنوان أو كُتب خطأ.", "The address may have changed or been mistyped."),
+            429 => Site.T("انتظر عشر دقائق ثم حاول مرة أخرى، أو اتصل بالعيادة.", "Wait ten minutes and try again, or call the clinic."),
+            _ => Site.T("حاول مرة أخرى بعد قليل، أو اتصل بالعيادة.", "Try again in a moment, or call the clinic.")
+        })</p>
+        <p><a href="@Site.To(Paths.Home)">@Site.T("الصفحة الرئيسية", "Home page")</a></p>
+    </div>
+</article>

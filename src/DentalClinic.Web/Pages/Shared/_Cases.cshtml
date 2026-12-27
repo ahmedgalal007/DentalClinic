@@ -1,0 +1,15 @@
+@model List<Case>
+@{ var treatments = await Site.GetTreatmentsAsync(); }
+<div class="cases">
+    @foreach (var item in Model)
+    {
+        var name = treatments.Find(t => t.Slug == item.TreatmentSlug) is { } treatment ? Site.Text(treatment).Name : "";
+        <figure>
+            <div class="pair">
+                <div><img src="@Paths.SmallPhoto(item.BeforePhotoId)" loading="lazy" alt="@Site.T($"قبل: {name}", $"Before: {name}")"><span>@Site.T("قبل", "Before")</span></div>
+                <div><img src="@Paths.SmallPhoto(item.AfterPhotoId)" loading="lazy" alt="@Site.T($"بعد: {name}", $"After: {name}")"><span>@Site.T("بعد", "After")</span></div>
+            </div>
+            <figcaption><strong>@name</strong> @Site.T(item.NoteAr ?? "", item.NoteEn ?? "")</figcaption>
+        </figure>
+    }
+</div>

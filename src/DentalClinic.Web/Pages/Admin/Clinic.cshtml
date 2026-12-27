@@ -1,0 +1,76 @@
+@page
+@model ClinicModel
+@{
+    ViewData["Title"] = "بيانات العيادة";
+    var form = Model.Form;
+}
+<form class="form" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    <fieldset>
+        <legend>التواصل</legend>
+        <div class="two">
+            <label>رقم الهاتف<input asp-for="Form.Phone" type="tel" dir="ltr" maxlength="30"></label>
+            <label>رقم واتساب<input asp-for="Form.WhatsApp" type="tel" dir="ltr" maxlength="30"></label>
+            <label>العنوان بالعربية<small>الشارع ورقم العمارة وعلامة قريبة. يضيف الموقع الحي والمدينة.</small><input asp-for="Form.AddressAr" maxlength="200"></label>
+            <label>العنوان بالإنجليزية<small>العنوان نفسه للصفحات الإنجليزية.</small><input asp-for="Form.AddressEn" dir="ltr" maxlength="200"></label>
+        </div>
+        <label>الموقع على خرائط جوجل<small>افتح العيادة في خرائط جوجل على الكمبيوتر وانسخ العنوان من شريط المتصفح، أو الصق الإحداثيات مثل 29.9700, 30.9400.</small><input asp-for="Form.Map" dir="ltr" maxlength="2000"></label>
+        <div class="two">
+            <label>رابط الملف على جوجل<input asp-for="Form.GoogleProfileUrl" type="url" dir="ltr" maxlength="500"></label>
+            <label>صفحة فيسبوك<input asp-for="Form.FacebookUrl" type="url" dir="ltr" maxlength="500"></label>
+            <label>حساب إنستجرام<input asp-for="Form.InstagramUrl" type="url" dir="ltr" maxlength="500"></label>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>المواعيد</legend>
+        <p class="hint">اترك اليوم فارغًا إذا كانت العيادة مغلقة فيه.</p>
+        <div class="week">
+            <span></span><span>من</span><span>إلى</span>
+            @for (var i = 0; i < form.Hours.Count; i++)
+            {
+                var name = Site.DayName(ClinicModel.Week[i]);
+                <span>@name</span>
+                <input type="time" name="Form.Hours[@i].Opens" value="@form.Hours[i].Opens" aria-label="@name من">
+                <input type="time" name="Form.Hours[@i].Closes" value="@form.Hours[i].Closes" aria-label="@name إلى">
+            }
+        </div>
+        @foreach (var day in form.DaysOff)
+        {
+            <label class="check"><input type="checkbox" name="Form.DaysOff" value="@day" checked>إجازة @Site.Date(DateOnly.ParseExact(day, "yyyy-MM-dd"))</label>
+        }
+        <label>أضف يوم إجازة<input type="date" name="Form.NewDayOff" value="@form.NewDayOff"></label>
+    </fieldset>
+    <fieldset>
+        <legend>الحجز من الموقع</legend>
+        <label class="check"><input asp-for="Form.OnlineBooking">اسمح بالحجز من الموقع</label>
+        <label class="check"><input asp-for="Form.RealAppointments">يختار المريض اليوم والساعة من المواعيد المتاحة<small>بدون هذا الاختيار يرسل المريض طلبًا، وتتفقون معه على الموعد.</small></label>
+        <label>مدة الزيارة بالدقائق<input asp-for="Form.SlotMinutes" type="number" min="10" max="240" step="5"></label>
+    </fieldset>
+    <fieldset>
+        <legend>الدكتور</legend>
+        <div class="two">
+            <label>المؤهلات بالعربية<input asp-for="Form.DegreesAr" maxlength="300"></label>
+            <label>المؤهلات بالإنجليزية<input asp-for="Form.DegreesEn" dir="ltr" maxlength="300"></label>
+            <label>سنوات الخبرة<input asp-for="Form.YearsOfExperience" type="number" min="1" max="70"></label>
+            <label>رقم القيد بنقابة أطباء الأسنان<input asp-for="Form.SyndicateNumber" dir="ltr" maxlength="50"></label>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>الصور</legend>
+        <div class="photo">
+            @if (Model.DoctorPhotoId is { } doctor)
+            {
+                <img src="@Paths.SmallPhoto(doctor)" alt="صورة الدكتور الحالية">
+            }
+            <label>صورة الدكتور<input type="file" name="Form.DoctorPhoto" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <div class="photo">
+            @if (Model.EntrancePhotoId is { } entrance)
+            {
+                <img src="@Paths.SmallPhoto(entrance)" alt="صورة المدخل الحالية">
+            }
+            <label>صورة مدخل العيادة<input type="file" name="Form.EntrancePhoto" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+    </fieldset>
+    <button class="button solid">حفظ</button>
+</form>

@@ -1,0 +1,28 @@
+@* A text box that wwwroot/js/rich-text-editor.js turns into an editor. Without the script, it takes HTML. *@
+@model (string Name, string Label, string? Value)
+<div class="rich-text">
+    <strong>@Model.Label</strong>
+    <textarea name="@Model.Name" rows="12" aria-label="@Model.Label">@Model.Value</textarea>
+    <div class="rich-text-box" hidden>
+        <div role="toolbar" aria-label="التنسيق">
+            <button type="button" data-command="bold">عريض</button>
+            <button type="button" data-command="italic">مائل</button>
+            <button type="button" data-command="underline">تحته خط</button>
+            <button type="button" data-command="heading">عنوان</button>
+            <button type="button" data-command="subheading">عنوان فرعي</button>
+            <button type="button" data-command="bulletList">نقاط</button>
+            <button type="button" data-command="orderedList">أرقام</button>
+            <button type="button" data-command="quote">اقتباس</button>
+            <button type="button" data-link="edit">رابط</button>
+            <button type="button" data-command="clear">بلا تنسيق</button>
+            <button type="button" data-command="undo">تراجع</button>
+            <button type="button" data-command="redo">إعادة</button>
+        </div>
+        <div class="rich-text-link" hidden>
+            <input type="url" dir="ltr" aria-label="عنوان الرابط" placeholder="https://">
+            <button type="button" data-link="apply">تم</button>
+            <button type="button" data-link="remove">إزالة</button>
+        </div>
+        <div class="rich-text-content"></div>
+    </div>
+</div>

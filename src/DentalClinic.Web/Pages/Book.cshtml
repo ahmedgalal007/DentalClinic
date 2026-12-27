@@ -1,0 +1,96 @@
+@page "/booking"
+@model BookModel
+@{
+    var info = PageDetails.Of(ViewData);
+    info.Title = Site.T("احجز موعدًا في عيادة الأسنان", "Book a visit to the dental clinic");
+    info.Description = Site.T("احجز زيارة لعيادة د. محمد جلال للأسنان في الحي السابع بمدينة 6 أكتوبر.", "Book a visit to Dr. Mohamed Galal's dental clinic in the 7th District, 6th of October City.");
+    info.IsHidden = true;
+    var takesAppointments = Model.Settings.TakesAppointments;
+}
+<section class="booking">
+    <div class="wrap">
+        @if (Model.Done is { } done)
+        {
+            <h1>@Site.T("وصلنا طلبك", "We have your booking")</h1>
+            <p class="lead">
+                @if (done.StartsAt is { } start)
+                {
+                    @Site.T($"موعدك {Site.Date(DateOnly.FromDateTime(start))} الساعة {Site.Time(TimeOnly.FromDateTime(start))}. تتصل بك العيادة لتأكيده.", $"Your time is {Site.Date(DateOnly.FromDateTime(start))} at {Site.Time(TimeOnly.FromDateTime(start))}. The clinic will call you to confirm it.")
+                }
+                else
+                {
+                    @Site.T("تتصل بك العيادة لتحديد الموعد.", "The clinic will call you to agree on a time.")
+                }
+            </p>
+            @if (Site.WhatsAppUrl(Model.Settings, Site.T($"السلام عليكم، حجزت من الموقع باسم {done.Name}.", $"Hello, I booked on the website. My name is {done.Name}.")) is { } whatsApp)
+            {
+                <a class="button solid" href="@whatsApp">@Site.T("أخبرنا على واتساب أيضًا", "Tell us on WhatsApp too")</a>
+            }
+        }
+        else
+        {
+            <h1>@info.Title</h1>
+            <p class="lead">
+                @(takesAppointments
+                    ? Site.T("اختر اليوم والساعة، ثم اكتب اسمك ورقمك.", "Choose a day and time, then enter your name and number.")
+                    : Site.T("اكتب اسمك ورقمك، وتتصل بك العيادة لتحديد الموعد.", "Enter your name and number, and the clinic calls you to agree on a time."))
+            </p>
+            <div asp-validation-summary="ModelOnly" class="problem" role="alert"></div>
+            @if (takesAppointments)
+            {
+                <nav class="days" aria-label="@Site.T("الأيام المتاحة", "Open days")">
+                    @foreach (var day in Model.Days)
+                    {
+                        if (day.FreeTimes.Count == 0)
+                        {
+                            <span>@Site.Date(day.Date)<small>@Site.T("مكتمل", "Full")</small></span>
+                        }
+                        else
+                        {
+                            <a href="@Site.To(Paths.Booking)?date=@day.Date.ToString("yyyy-MM-dd")" aria-current="@(day == Model.Day ? "date" : null)">@Site.Date(day.Date)</a>
+                        }
+                    }
+                </nav>
+            }
+            @if (takesAppointments && Model.Day is null)
+            {
+                <p>@Site.T("لا توجد مواعيد متاحة الآن. راسلنا أو اتصل بنا.", "There are no free times at the moment. Message or call us.")</p>
+                <partial name="_ContactButtons" />
+            }
+            else
+            {
+                <form class="form" method="post" asp-antiforgery="true" action="@Site.To(Paths.Booking)@(Model.Day is { } shown ? $"?date={shown.Date:yyyy-MM-dd}" : "")">
+                    @if (Model.Day is { } day)
+                    {
+                        <fieldset class="times">
+                            <legend>@Site.Date(day.Date)</legend>
+                            @foreach (var time in day.FreeTimes)
+                            {
+                                var value = time.ToString("HH:mm");
+                                <label><input type="radio" name="Form.Time" value="@value" required checked="@(Model.Form.Time == value)"><span>@Site.Time(time)</span></label>
+                            }
+                        </fieldset>
+                    }
+                    <label>@Site.T("الاسم", "Name")<input asp-for="Form.Name" autocomplete="name" maxlength="100" required></label>
+                    <span asp-validation-for="Form.Name" class="problem"></span>
+                    <label>@Site.T("رقم الهاتف", "Phone number")<input asp-for="Form.Phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" required></label>
+                    <span asp-validation-for="Form.Phone" class="problem"></span>
+                    <label>@Site.T("العلاج", "Treatment")
+                        <select name="Form.TreatmentSlug">
+                            <option value="">@Site.T("لا أعرف بعد", "I don't know yet")</option>
+                            @foreach (var treatment in await Site.GetTreatmentsAsync())
+                            {
+                                <option value="@treatment.Slug" selected="@(Model.Form.TreatmentSlug == treatment.Slug)">@Site.Text(treatment).Name</option>
+                            }
+                        </select>
+                    </label>
+                    <label>@Site.T("ملاحظات (اختياري)", "Notes (optional)")<textarea asp-for="Form.Note" rows="3" maxlength="500"></textarea></label>
+                    @* People don't see this field, and programs that send spam fill it in. *@
+                    <label class="trap" aria-hidden="true">Website<input name="Form.Website" tabindex="-1" autocomplete="off"></label>
+                    <button class="button solid">@Site.T("احجز", "Book")</button>
+                    <p class="small">@Site.T("نستخدم بياناتك لتأكيد الموعد فقط.", "We use your details only for this appointment.") <a href="@Site.To(Paths.Privacy)">@Site.T("الخصوصية", "Privacy")</a></p>
+                </form>
+            }
+        }
+    </div>
+</section>

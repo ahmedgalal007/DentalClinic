@@ -1,0 +1,24 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "الرئيسية"; }
+<p>
+    @if (Model.NewBookings > 0)
+    {
+        <a class="button solid" href="/admin/bookings">حجوزات جديدة: @Model.NewBookings</a>
+    }
+    else
+    {
+        @:لا توجد حجوزات جديدة.
+    }
+</p>
+@if (Model.Missing.Count > 0)
+{
+    <h2>ينقص الموقع</h2>
+    <p>ما لم يُكتب بعد لا يظهر للزائر.</p>
+    <ul class="rows">
+        @foreach (var (what, why, where) in Model.Missing)
+        {
+            <li><div>@what<small>@why</small></div><a href="@where">أضف</a></li>
+        }
+    </ul>
+}

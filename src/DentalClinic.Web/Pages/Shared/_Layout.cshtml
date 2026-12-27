@@ -1,0 +1,83 @@
+@{
+    var info = PageDetails.Of(ViewData);
+    var settings = await Site.GetSettingsAsync();
+    var treatments = await Site.GetTreatmentsAsync();
+    var title = info.Title.Contains(Site.ClinicName) ? info.Title : $"{info.Title} | {Site.ClinicName}";
+    var whatsApp = Site.WhatsAppUrl(settings, info.WhatsAppText) ?? Site.To(Paths.Contact);
+    var call = SiteContext.CallUrl(settings) ?? Site.To(Paths.Contact);
+    var otherLanguage = info.HasOtherLanguage ? Site.Path : Paths.Home;
+    var picture = Site.BaseUrl + (info.Picture ?? Paths.SharePicture);
+    string? Current(string path) => Site.Path == path ? "page" : null;
+}
+<!DOCTYPE html>
+<html lang="@Site.Language" dir="@(Site.IsEnglish ? "ltr" : "rtl")">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@title</title>
+    <meta name="description" content="@info.Description">
+    @if (info.IsHidden)
+    {
+        <meta name="robots" content="noindex">
+    }
+    else
+    {
+        <link rel="canonical" href="@Site.Absolute(Site.Path)">
+        @if (info.HasOtherLanguage)
+        {
+            <link rel="alternate" hreflang="ar" href="@(Site.BaseUrl + SiteContext.PathIn(false, Site.Path))">
+            <link rel="alternate" hreflang="en" href="@(Site.BaseUrl + SiteContext.PathIn(true, Site.Path))">
+            <link rel="alternate" hreflang="x-default" href="@(Site.BaseUrl + SiteContext.PathIn(false, Site.Path))">
+        }
+    }
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="@Site.ClinicName">
+    <meta property="og:title" content="@info.Title">
+    <meta property="og:description" content="@info.Description">
+    <meta property="og:url" content="@Site.Absolute(Site.Path)">
+    <meta property="og:image" content="@picture">
+    <meta property="og:locale" content="@Site.T("ar_EG", "en_GB")">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1c36b0">
+    <link rel="icon" href="~/img/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="~/fonts/alexandria-@(Site.IsEnglish ? "latin" : "arabic")-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    @Schema.ToHtml(settings, treatments, info.Data)
+</head>
+<body>
+    <a class="skip" href="#content">@Site.T("انتقل إلى المحتوى", "Skip to content")</a>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="@Site.To(Paths.Home)">@Site.ClinicName</a>
+            <nav aria-label="@Site.T("القائمة الرئيسية", "Main menu")">
+                <a href="@(Site.To(Paths.Home))#treatments">@Site.T("العلاجات", "Treatments")</a>
+                <a href="@Site.To(Paths.Doctor)" aria-current="@Current(Paths.Doctor)">@Site.T("الدكتور", "The doctor")</a>
+                <a href="@Site.To(Paths.Cases)" aria-current="@Current(Paths.Cases)">@Site.T("قبل وبعد", "Before and after")</a>
+                <a href="@Site.To(Paths.Contact)" aria-current="@Current(Paths.Contact)">@Site.T("العنوان", "Find us")</a>
+                <a href="@SiteContext.PathIn(!Site.IsEnglish, otherLanguage)" lang="@Site.T("en", "ar")" hreflang="@Site.T("en", "ar")">@Site.T("English", "العربية")</a>
+            </nav>
+        </div>
+    </header>
+    <main id="content">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <strong>@Site.ClinicName</strong>
+            <nav aria-label="@Site.T("كل الصفحات", "All pages")">
+                @foreach (var treatment in treatments)
+                {
+                    <a href="@Site.To("/" + treatment.Slug)">@Site.Text(treatment).Name</a>
+                }
+                <a href="@Site.To(Paths.Articles)">@Site.T("المقالات", "Articles")</a>
+                <a href="@Site.To(Paths.Privacy)">@Site.T("الخصوصية", "Privacy")</a>
+            </nav>
+            <p>@Site.T("المعلومات هنا للتوعية ولا تغني عن الكشف.", "The information here is general and doesn't replace an examination.")</p>
+        </div>
+    </footer>
+    <div class="quick-contact">
+        <a class="button solid" href="@whatsApp">@Site.T("واتساب", "WhatsApp")</a>
+        <a class="button" href="@call">@Site.T("اتصال", "Call")</a>
+    </div>
+</body>
+</html>

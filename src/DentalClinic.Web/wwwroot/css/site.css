@@ -1,0 +1,180 @@
+@font-face { font-family: Alexandria; font-weight: 100 900; font-display: swap; src: url(../fonts/alexandria-arabic-wght-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 600; font-display: swap; src: url(../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Alexandria; font-weight: 100 900; font-display: swap; src: url(../fonts/alexandria-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url(../fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 600; font-display: swap; src: url(../fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  --blue: #1c36b0;
+  --deep: #101f6b;
+  --panel: #3350cf;
+  --rose: #ffc2b8;
+  --coral: #d9655f;
+  --peach: #ffd9c0;
+  --mist: #eef0fa;
+  --line: #c9cde0;
+  --ink: #14193a;
+  --title: Alexandria, Tahoma, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.75 "IBM Plex Sans Arabic", Tahoma, sans-serif; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--blue); }
+a:hover { color: var(--deep); }
+:focus-visible { outline: 3px solid #f08f86; outline-offset: 3px; }
+h1, h2, h3, strong, legend { font-weight: 600; }
+h1, h2, h3 { font-family: var(--title); margin: 0 0 14px; line-height: 1.4; text-wrap: balance; }
+h1 { font-size: clamp(32px, 4.6vw, 56px); }
+h2 { font-size: clamp(28px, 3.4vw, 40px); }
+h3 { font-size: 21px; margin-bottom: 8px; }
+p { margin: 0 0 16px; }
+ul { margin: 0; padding-inline-start: 22px; }
+section { padding-block: clamp(48px, 7vw, 92px); scroll-margin-top: 16px; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+.lead { font-size: 19px; }
+.small { font-size: 15px; }
+
+.columns { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+.columns > * { flex: 1 1 300px; }
+.columns > .wide { flex: 2 1 460px; }
+.columns.middle { align-items: center; }
+
+.blue { background: var(--blue); color: #fff; }
+.blue a:not(.button), .blue a:not(.button):hover { color: #fff; }
+.peach { background: var(--peach); }
+.mist { background: var(--mist); }
+
+.skip { position: absolute; inset-inline-start: 16px; top: -100px; background: #fff; padding: 12px; z-index: 2; }
+.skip:focus { top: 8px; }
+
+.site-header { background: var(--blue); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 14px; }
+.site-header a { color: #fff; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+.site-header nav a:hover, .site-header a[aria-current] { text-decoration: underline; text-underline-offset: 8px; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-inline-start: auto; }
+.brand { font: 600 19px var(--title); }
+
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 2px solid currentColor; border-radius: 10px; background: none; color: var(--blue); font: 600 17px "IBM Plex Sans Arabic", Tahoma, sans-serif; text-decoration: none; cursor: pointer; }
+.blue .button { color: #fff; }
+.button.solid, .button.solid:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.button.rose, .blue .button.rose { background: var(--rose); border-color: var(--rose); color: var(--deep); }
+.text-link { font-weight: 600; min-height: 52px; padding-inline: 8px; display: inline-flex; align-items: center; text-underline-offset: 6px; }
+
+.hero { padding-block: clamp(28px, 5vw, 64px) 0; }
+.hero-text { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 56px; }
+.hero-text h1 { flex: 1 1 480px; margin: 0; }
+.hero-text > div { flex: 1 1 340px; }
+.drawings { margin-top: clamp(20px, 3vw, 40px); display: grid; grid-template-columns: repeat(4, 1fr); background: linear-gradient(var(--blue) 40%, var(--peach) 40%); }
+.drawings a, .blue .drawings a, .blue.hero .drawings a { color: var(--deep); background: linear-gradient(var(--blue) 50%, var(--peach) 50%); text-decoration: none; text-align: center; padding-bottom: 28px; }
+.drawings svg { width: 100%; background: var(--blue); }
+.drawings strong, .drawings span { display: block; padding-inline: 12px; }
+.drawings strong { font: 600 clamp(18px, 2vw, 24px)/1.5 var(--title); }
+.drawings a:hover strong { text-decoration: underline; text-underline-offset: 6px; }
+
+.needs { margin: 0; border-top: 2px solid var(--ink); }
+.needs div { display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.needs dt { flex: 1 1 200px; font: 600 19px/1.7 var(--title); }
+.needs dd { flex: 1.4 1 240px; margin: 0; }
+
+.peach dl, .visit dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; margin: 0 0 26px; }
+.peach dt, .visit dt { font-weight: 600; }
+.peach dd, .visit dd { margin: 0; }
+.peach h2 a { color: inherit; text-decoration: none; }
+.portrait { width: 100%; max-width: 480px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: 14px; }
+
+.cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px 24px; margin-top: 28px; }
+.cases figure { margin: 0; }
+.cases figcaption { padding-top: 10px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 12px; overflow: hidden; }
+.pair div { position: relative; }
+.pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.pair span { position: absolute; inset-inline-start: 8px; bottom: 8px; background: var(--deep); color: #fff; padding: 2px 12px; border-radius: 6px; font-size: 15px; }
+
+details { border-bottom: 1px solid #b9c0de; }
+summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 18px; }
+details p { padding-bottom: 4px; }
+
+.trail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-bottom: clamp(8px, 3vw, 40px); }
+.trail a { min-height: 44px; display: flex; align-items: center; }
+.treatment-top { padding-block: 14px clamp(28px, 4vw, 56px); }
+.treatment-top .picture { flex: 1 1 340px; align-self: center; }
+.picture svg { width: 100%; max-height: 520px; background: var(--panel); border-radius: 14px; }
+.picture .buttons { margin-top: 24px; }
+.children .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 48px; }
+.children h1, .children h2, .children .lead { grid-column: 1 / -1; }
+.children a { display: block; padding: 20px 0; border-top: 2px solid var(--blue); color: var(--ink); text-decoration: none; }
+.children strong { display: block; color: var(--blue); font: 600 21px/1.6 var(--title); }
+.children a:hover strong { text-decoration: underline; text-underline-offset: 6px; }
+.steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px 24px; }
+.steps li { border-top: 6px solid var(--blue); padding-top: 14px; }
+.steps strong { display: block; font: 600 21px/1.6 var(--title); }
+table { width: 100%; margin-top: 24px; border-collapse: collapse; line-height: 1.5; font-size: clamp(14px, 3.7vw, 17px); }
+th, td { text-align: start; padding: 14px 5px; vertical-align: top; }
+th { font-weight: 600; }
+thead tr { border-bottom: 2px solid var(--ink); }
+tbody tr { border-bottom: 1px solid #b9c0de; }
+.reviewed { margin-top: 28px; }
+
+.visit p { margin-bottom: 26px; }
+.visit .visit-text { flex: 1.1 1 380px; }
+.visit .entrance { flex: 1 1 360px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.visit .map { flex: 1 1 100%; }
+.map iframe { display: block; width: 100%; height: clamp(260px, 32vw, 400px); border: 0; border-radius: 14px; margin-bottom: 16px; background: var(--mist); }
+.hours { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.hours span:first-child { min-width: 90px; }
+
+.reading > .wrap { max-width: 800px; padding-block: clamp(32px, 5vw, 64px); }
+.reading header .wrap { max-width: 800px; padding-block: 14px 32px; }
+.reading header time { margin-inline-start: 12px; }
+.reading img { border-radius: 14px; margin-bottom: 28px; }
+.reading h2 { margin-top: 32px; font-size: 28px; }
+.reading blockquote { margin: 24px 0; padding: 18px 24px; background: var(--mist); border-radius: 14px; }
+
+.booking .wrap { max-width: 800px; }
+.form { display: grid; gap: 14px; }
+.form > .button { justify-self: start; min-width: 160px; }
+.form label { display: grid; align-content: start; gap: 4px; font-weight: 600; }
+.form input:not([type=radio], [type=checkbox], [type=file]), .form select, .form textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid #7d86ad; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+html[dir=rtl] .form input[type=tel] { text-align: right; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 12px; margin-bottom: 16px; }
+.days > * { flex: none; min-height: 52px; padding: 0 16px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #7d86ad; border-radius: 10px; text-decoration: none; }
+.days > span { color: #5a6285; background: var(--mist); line-height: 1.3; }
+.days a[aria-current] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.times { border: 0; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.times legend { padding: 0 0 8px; font: 600 21px var(--title); }
+.times label { position: relative; font-weight: 400; }
+.times input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.times span { min-height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #7d86ad; border-radius: 10px; }
+.times input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.times input:focus-visible + span { outline: 3px solid #f08f86; outline-offset: 3px; }
+.trap { position: absolute !important; inset-inline-start: -9999px; }
+.problem { color: #a8201a; font-weight: 600; }
+.problem:empty, .validation-summary-valid { display: none; }
+.problem ul { list-style: none; padding: 0; margin-bottom: 16px; }
+
+.site-footer { background: var(--deep); color: #fff; padding-block: 32px; }
+.site-footer a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block: 6px 10px; }
+.site-footer p { margin: 0; }
+.quick-contact { display: none; }
+
+@media (max-width: 860px) {
+  .portrait { max-width: none; }
+}
+
+@media (max-width: 700px) {
+  .drawings { grid-template-columns: 1fr 1fr; background: var(--peach); }
+  .visit dl { grid-template-columns: 1fr; gap: 2px; }
+  .visit dd { margin-bottom: 12px; }
+  .quick-contact { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 10px 16px; background: #fff; border-top: 1px solid var(--line); }
+  .quick-contact .button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

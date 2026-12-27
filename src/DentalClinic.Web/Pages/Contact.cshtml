@@ -1,0 +1,10 @@
+@page "/contact"
+@{
+    var info = PageDetails.Of(ViewData);
+    info.Title = Site.T("عنوان عيادة الأسنان ومواعيدها في الحي السابع، 6 أكتوبر", "Address and hours of the dental clinic in the 7th District");
+    info.Description = Site.T(
+        "عنوان عيادة الدكتور محمد جلال للأسنان في الحي السابع بمدينة 6 أكتوبر، والمواعيد والهاتف وواتساب والخريطة.",
+        "Address, hours, phone, WhatsApp and map of Dr. Mohamed Galal's dental clinic in the 7th District, 6th of October City.");
+    info.Data.Add(Schema.Page("ContactPage", info.Title, info.Description));
+}
+<partial name="_Visit" model="true" />

@@ -1,0 +1,16 @@
+@page
+@{ ViewData["Title"] = "العلاجات"; }
+<p>تظهر الصفحة في نتائج البحث بعد أن يراجع الدكتور نصها ويوافق عليه.</p>
+<ul class="rows">
+    @foreach (var treatment in await Site.GetTreatmentsAsync())
+    {
+        <li>
+            <div>
+                <strong>@treatment.Ar.Name</strong>
+                <small>@(treatment.ReviewedOn is { } day ? $"راجعها الدكتور {day:d MMMM yyyy}" : "تنتظر مراجعة الدكتور")</small>
+            </div>
+            <a href="/@treatment.Slug">عرض</a>
+            <a href="/admin/treatment/@treatment.Id">تعديل ومراجعة</a>
+        </li>
+    }
+</ul>

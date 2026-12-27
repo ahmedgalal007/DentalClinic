@@ -1,0 +1,50 @@
+@page
+@model CasesModel
+@{
+    ViewData["Title"] = "حالات قبل وبعد";
+    var treatments = await Site.GetTreatmentsAsync();
+}
+<form class="form" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="problem" role="alert"></div>
+    <fieldset>
+        <legend>أضف حالة</legend>
+        <label>العلاج
+            <select asp-for="Form.TreatmentSlug">
+                @foreach (var treatment in treatments)
+                {
+                    <option value="@treatment.Slug">@treatment.Ar.Name</option>
+                }
+            </select>
+        </label>
+        <div class="two">
+            <label>صورة قبل<input type="file" name="Form.Before" accept="image/jpeg,image/png,image/webp" required></label>
+            <label>صورة بعد<input type="file" name="Form.After" accept="image/jpeg,image/png,image/webp" required></label>
+            <label>وصف قصير بالعربية<small>مثل: تاج زيركون لسن أمامي. لا تكتب اسم المريض.</small><input asp-for="Form.NoteAr" maxlength="200"></label>
+            <label>وصف قصير بالإنجليزية<small>الوصف نفسه للصفحات الإنجليزية.</small><input asp-for="Form.NoteEn" dir="ltr" maxlength="200"></label>
+        </div>
+        <label class="check"><input asp-for="Form.HasConsent">وافق المريض كتابةً على نشر الصورتين على الموقع. بدون موافقته تُحفظ الحالة ولا تُنشر.</label>
+        <button class="button solid">أضف الحالة</button>
+    </fieldset>
+</form>
+<ul class="rows">
+    @foreach (var item in Model.Cases)
+    {
+        <li>
+            <div class="pair"><img src="@Paths.SmallPhoto(item.BeforePhotoId)" alt="قبل"><img src="@Paths.SmallPhoto(item.AfterPhotoId)" alt="بعد"></div>
+            <div><strong>@treatments.Find(t => t.Slug == item.TreatmentSlug)?.Ar.Name</strong><small>@item.NoteAr</small><small>@(item.IsPublished ? "منشورة" : "غير منشورة")</small></div>
+            <form method="post">
+                <input type="hidden" name="id" value="@item.Id">
+                @if (item.IsPublished)
+                {
+                    <button class="plain" asp-page-handler="Hide">إخفاء من الموقع</button>
+                }
+                else
+                {
+                    <label><input type="checkbox" name="hasConsent" value="true" required> وافق المريض كتابةً</label>
+                    <button class="plain" asp-page-handler="Publish">نشر</button>
+                }
+                <button class="plain danger" asp-page-handler="Delete" formnovalidate>حذف</button>
+            </form>
+        </li>
+    }
+</ul>
