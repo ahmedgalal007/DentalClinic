@@ -139,8 +139,22 @@ public partial class PublicPagesTests(ClinicSite site) : IClassFixture<ClinicSit
   }
 
   [Fact]
-  public async Task Robots_file_names_the_sitemap() =>
-    Assert.Contains($"Sitemap: {ClinicSite.Url}/sitemap.xml", await site.Browser().GetStringAsync("/robots.txt", TestContext.Current.CancellationToken));
+  public async Task Only_the_public_address_is_for_search_engines()
+  {
+    var token = TestContext.Current.CancellationToken;
+    var browser = site.Browser();
+
+    var page = await browser.GetAsync($"{ClinicSite.Url}/contact", token);
+    Assert.False(page.Headers.Contains("X-Robots-Tag"));
+    Assert.Contains($"Sitemap: {ClinicSite.Url}/sitemap.xml", await browser.GetStringAsync($"{ClinicSite.Url}/robots.txt", token));
+
+    var copy = await browser.GetAsync("https://clinic.hosting.example/contact", token);
+    Assert.Equal(["noindex, nofollow"], copy.Headers.GetValues("X-Robots-Tag"));
+    var robots = await browser.GetStringAsync("https://clinic.hosting.example/robots.txt", token);
+    Assert.DoesNotContain("Sitemap", robots);
+    // They have to open a page to see that they may not list it.
+    Assert.DoesNotMatch(@"Disallow: /\s", robots);
+  }
 
   internal static List<JsonElement> Data(string html)
   {

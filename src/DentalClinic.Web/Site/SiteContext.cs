@@ -22,6 +22,7 @@ public class SiteContext
 
     var url = configuration["Site:Url"];
     BaseUrl = string.IsNullOrWhiteSpace(url) ? $"{http.Request.Scheme}://{http.Request.Host}" : url.TrimEnd('/');
+    IsPublic = IsPublicAddress(http.Request, configuration);
   }
 
   public bool IsEnglish { get; }
@@ -31,6 +32,16 @@ public class SiteContext
 
   /// <summary>The site's public address, without a slash at the end.</summary>
   public string BaseUrl { get; }
+
+  /// <summary>Whether search engines may list what is at this address.</summary>
+  public bool IsPublic { get; }
+
+  /// <summary>
+  /// Only the address in Site:Url is public. A test copy, or the hosting's own address of the site, would compete with it in search results.
+  /// </summary>
+  public static bool IsPublicAddress(HttpRequest request, IConfiguration configuration) =>
+    Uri.TryCreate(configuration["Site:Url"], UriKind.Absolute, out var url)
+    && string.Equals(url.Host, request.Host.Host, StringComparison.OrdinalIgnoreCase);
 
   public string Language => IsEnglish ? "en" : "ar";
   public string ClinicName => T(Clinic.NameAr, Clinic.NameEn);

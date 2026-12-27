@@ -8,6 +8,7 @@ namespace DentalClinic.Web.Pages.Admin;
 public class IndexModel(ClinicDb db, SiteContext site) : PageModel
 {
   public int NewBookings { get; private set; }
+  public bool IsPublic => site.IsPublic;
   public List<(string What, string Why, string Where)> Missing { get; } = [];
 
   public async Task OnGetAsync()

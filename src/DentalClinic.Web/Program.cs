@@ -63,8 +63,8 @@ builder.Services.AddRazorPages(options =>
 // Sends Arabic letters as they are, not as codes six times as long.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 // A case has two photos.
-builder.Services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = 2 * PhotoStore.MaxBytes + 1_000_000);
-builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 2 * PhotoStore.MaxBytes + 1_000_000);
+const int largestForm = 2 * PhotoStore.MaxBytes + 1_000_000;
+builder.Services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = largestForm);
 
 builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
 builder.Services.AddRateLimiter(options =>
@@ -86,11 +86,15 @@ if (!app.Environment.IsDevelopment())
 
 app.Use((context, next) =>
 {
+  // Kestrel and IIS both read it from here. IIS has another limit of its own, in web.config.
+  if (context.Features.Get<IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = largestForm;
+
   var headers = context.Response.Headers;
   headers.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
     + "frame-src https://www.google.com https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
   headers.XContentTypeOptions = "nosniff";
   headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+  if (!SiteContext.IsPublicAddress(context.Request, app.Configuration)) headers["X-Robots-Tag"] = "noindex, nofollow";
   return next();
 });
 

@@ -45,9 +45,9 @@ public static class Sitemap
       return Results.Text($"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{document}", "application/xml");
     });
 
-    app.MapGet("/robots.txt", (SiteContext site, IHostEnvironment environment) => Results.Text(environment.IsProduction()
+    app.MapGet("/robots.txt", (SiteContext site) => Results.Text(site.IsPublic
       ? $"User-agent: *\nDisallow: /admin\n\nSitemap: {site.BaseUrl}/sitemap.xml\n"
-      // A test copy of the site must not compete with the real one.
-      : "User-agent: *\nDisallow: /\n"));
+      // Search engines must be able to open the pages, or they don't see that they may not list them.
+      : "User-agent: *\nDisallow: /admin\n"));
   }
 }

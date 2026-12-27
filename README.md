@@ -28,13 +28,27 @@ makes the files for any server with the ASP.NET Core 10 runtime.
 
 | Setting | What it is |
 | --- | --- |
-| `Site__Url` | The public address, such as `https://example.com`. Canonical links, the sitemap and the JSON-LD use it. |
+| `Site__Url` | The public address, such as `https://example.com`. Canonical links, the sitemap and the JSON-LD use it. Search engines may list the site only there: until it is set, and at any other address, every page tells them not to. |
 | `Admin__Email`, `Admin__Password` | The first account, of at least 10 characters. They are only read while there are no accounts. |
 | `Data__Directory` | The folder of the database, photos and sign-in keys. In the image, it is `/data`. |
 | `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | Set it to `true` behind a proxy that handles HTTPS, such as nginx, Caddy or most hosting panels. Without a proxy, leave it out. |
 
 Keep the data folder on a disk that survives a new version, and back it up: it is everything that isn't in this repository.
 It holds patients' names and phone numbers, so keep the backups private. Run one copy of the site at a time.
+
+### On MonsterASP.NET, or other Windows hosting
+
+1. Make the files, for a 32-bit application pool, in `src/DentalClinic.Web/bin/WindowsHosting`:
+
+       dotnet publish src/DentalClinic.Web -p:PublishProfile=WindowsHosting
+
+2. In the control panel, under *Scripting* > *Environment variables*, add `Admin__Email`, `Admin__Password` and
+   `Data__Directory` = `../private/clinic`. That folder is beside `wwwroot`, so visitors can't open it and a new version doesn't replace it.
+3. Zip what is inside the folder, not the folder itself. Upload it in *Files*, and unzip it into `/wwwroot` with both options ticked: overwrite, and
+   restart the application pool.
+4. On the free plan, open a support ticket to turn on HTTPS. Don't sign in to the admin before it works.
+
+A test copy needs no `Site__Url`. Set it when the site has its own domain.
 
 ## Where things are
 
