@@ -11,6 +11,10 @@
         @:لا توجد حجوزات جديدة.
     }
 </p>
+@if (!Model.IsPublic)
+{
+    <p class="note"><strong>هذه نسخة تجريبية.</strong> لا تظهر في جوجل حتى يُضبط <code dir="ltr">Site__Url</code> على عنوان الموقع النهائي ويُفتح الموقع من ذلك العنوان.</p>
+}
 @if (Model.Missing.Count > 0)
 {
     <h2>ينقص الموقع</h2>
