@@ -43,7 +43,7 @@ public class StructuredData(SiteContext site)
       ["@id"] = DoctorId,
       ["name"] = site.DoctorName,
       ["alternateName"] = site.T(Clinic.DoctorEn, Clinic.DoctorAr),
-      ["jobTitle"] = site.DoctorTitle,
+      ["jobTitle"] = new JsonArray([.. site.DoctorTitles.Select(t => JsonValue.Create(t))]),
       ["url"] = site.Absolute(Paths.Doctor),
       ["worksFor"] = Reference(ClinicId)
     };
@@ -174,7 +174,9 @@ public class StructuredData(SiteContext site)
       }
     };
 
-    if (PhoneNumber.Normalize(settings.Phone ?? settings.WhatsApp) is { } phone) clinic["telephone"] = $"+{phone}";
+    string?[] numbers = [settings.Phone ?? settings.WhatsApp, settings.SecondPhone];
+    var phones = numbers.Select(PhoneNumber.Normalize).OfType<string>().Select(number => JsonValue.Create($"+{number}")).ToArray();
+    if (phones.Length > 0) clinic["telephone"] = phones.Length == 1 ? phones[0] : new JsonArray(phones);
     if (settings is { Latitude: { } latitude, Longitude: { } longitude })
     {
       clinic["geo"] = new JsonObject

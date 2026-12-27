@@ -14,11 +14,16 @@ public class ClinicSettings
 
   public string? AddressAr { get; set; }
   public string? AddressEn { get; set; }
+
+  /// <summary>What people look for in the street, such as "next to the hotel".</summary>
+  public string? LandmarkAr { get; set; }
+  public string? LandmarkEn { get; set; }
   public double? Latitude { get; set; }
   public double? Longitude { get; set; }
 
   /// <summary>As the visitor sees it.</summary>
   public string? Phone { get; set; }
+  public string? SecondPhone { get; set; }
   public string? WhatsApp { get; set; }
 
   public string? GoogleProfileUrl { get; set; }

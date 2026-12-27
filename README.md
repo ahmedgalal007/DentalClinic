@@ -1,6 +1,6 @@
 # Dental Clinic Dr. Mohamed Galal
 
-The website of عيادة الدكتور محمد جلال in the 7th District, 6th of October City. Arabic is at `/` and English under `/en`.
+The website of عيادة الدكتور محمد جلال in Asafra Bahri, Alexandria. Arabic is at `/` and English under `/en`.
 
 ## Run it on your computer
 

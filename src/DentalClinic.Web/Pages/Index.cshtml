@@ -5,10 +5,10 @@
     var settings = await Site.GetSettingsAsync();
     var treatments = await Site.GetTreatmentsAsync();
     var text = Site.IsEnglish ? settings.HomeEn : settings.HomeAr;
-    info.Title = Site.T("دكتور أسنان في الحي السابع، 6 أكتوبر", "Dentist in the 7th District, 6th of October City") + " | " + Site.ClinicName;
+    info.Title = Site.T("دكتور أسنان في العصافرة بحري، الإسكندرية", "Dentist in Asafra Bahri, Alexandria") + " | " + Site.ClinicName;
     info.Description = Site.T(
-        "عيادة أسنان في الحي السابع بمدينة 6 أكتوبر: زراعة الأسنان والتيجان والكباري والأطقم وعلاج الأسنان مع د. محمد جلال. راسلنا على واتساب.",
-        "Dental clinic in the 7th District, 6th of October City: implants, crowns, bridges, dentures and dental treatment with Dr. Mohamed Galal. Message us on WhatsApp.");
+        "عيادة أسنان في العصافرة بحري بالإسكندرية: زراعة الأسنان والتيجان والكباري والأطقم وعلاج الأسنان واللثة مع د. محمد جلال. اتصل للحجز.",
+        "Dental clinic in Asafra Bahri, Alexandria: implants, crowns, bridges, dentures, dental and gum treatment with Dr. Mohamed Galal. Call to book.");
     info.Data.Add(Schema.Page("WebPage", info.Title, info.Description));
     info.Data.Add(Schema.Doctor(settings));
     // The four drawings share one gum line. The pages below them are reached from there.
@@ -23,9 +23,9 @@
 <section class="hero blue">
     <div class="wrap hero-top @(Model.MainVideo?.IsUpright == true ? "beside" : "")">
         <div class="hero-text">
-            <h1>@Site.T("زراعة وتركيبات الأسنان في الحي السابع، 6\u00a0أكتوبر", "Implants, crowns and dentures in the 7th District, 6th\u00a0of\u00a0October")</h1>
+            <h1>@Site.T("تركيبات وزراعة الأسنان في العصافرة\u00a0بحري، الإسكندرية", "Crowns, dentures and implants in Asafra\u00a0Bahri, Alexandria")</h1>
             <div>
-                <p class="lead">@Site.T("نعوّض السن المفقود ونحافظ على السن الضعيف، مع د. محمد جلال، استشاري زراعة وعلاج الأسنان.", "We replace missing teeth and keep weak ones, with Dr. Mohamed Galal, consultant in dental implants and treatment.")</p>
+                <p class="lead">@Site.T("نعوّض السن المفقود ونحافظ على السن الضعيف، مع د. محمد جلال، استشاري تركيبات الأسنان وعلاج اللثة وأخصائي زراعة الأسنان.", "We replace missing teeth and keep weak ones, with Dr. Mohamed Galal, consultant in prosthodontics and periodontics, and specialist in dental implants.")</p>
                 <partial name="_ContactButtons" />
             </div>
         </div>

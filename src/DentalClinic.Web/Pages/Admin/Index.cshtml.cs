@@ -21,7 +21,7 @@ public class IndexModel(ClinicDb db, SiteContext site) : PageModel
       if (isMissing) Missing.Add((what, why, where));
     }
 
-    Check(settings.WhatsApp is null, "رقم واتساب", "أزرار واتساب تفتح صفحة العنوان حتى تضيفه.", clinic);
+    Check(settings.WhatsApp is null, "رقم واتساب", "لا يظهر زر واتساب حتى تضيفه.", clinic);
     Check(settings.Phone is null, "رقم الهاتف", "أزرار الاتصال تفتح صفحة العنوان حتى تضيفه.", clinic);
     Check(settings.AddressAr is null || settings.AddressEn is null, "العنوان بالعربية والإنجليزية", "يحتاج جوجل إلى العنوان الكامل ليظهر العيادة لمن يبحث قريبًا منها.", clinic);
     Check(settings.Latitude is null, "الموقع على الخريطة", "لا تظهر خريطة جوجل ولا الاتجاهات بدونه.", clinic);

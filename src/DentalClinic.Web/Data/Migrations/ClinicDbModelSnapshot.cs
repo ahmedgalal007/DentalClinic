@@ -229,6 +229,12 @@ namespace DentalClinic.Web.Data.Migrations
                     b.Property<string>("InstagramUrl")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("LandmarkAr")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LandmarkEn")
+                        .HasColumnType("TEXT");
+
                     b.Property<double?>("Latitude")
                         .HasColumnType("REAL");
 
@@ -243,6 +249,9 @@ namespace DentalClinic.Web.Data.Migrations
 
                     b.Property<bool>("RealAppointments")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("SecondPhone")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("SlotMinutes")
                         .HasColumnType("INTEGER");

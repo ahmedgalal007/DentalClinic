@@ -2,10 +2,10 @@
 @model VideoListPageModel
 @{
     var info = PageDetails.Of(ViewData);
-    info.Title = Site.T("حالات أسنان بالفيديو في 6 أكتوبر", "Dental case videos in 6th of October");
+    info.Title = Site.T("حالات أسنان بالفيديو في الإسكندرية", "Dental case videos in Alexandria");
     info.Description = Site.T(
-        "فيديوهات لحالات زراعة وتيجان وكباري وأطقم أسنان من عيادة د. محمد جلال في الحي السابع بمدينة 6 أكتوبر.",
-        "Videos of implant, crown, bridge and denture cases from Dr. Mohamed Galal's clinic in 6th of October City.");
+        "فيديوهات لحالات زراعة وتيجان وكباري وأطقم أسنان من عيادة د. محمد جلال في العصافرة بحري بالإسكندرية.",
+        "Videos of implant, crown, bridge and denture cases from Dr. Mohamed Galal's clinic in Alexandria.");
     info.IsHidden = Model.Videos.Count == 0;
     info.HasOtherLanguage = Site.IsEnglish || Model.Videos.Any(v => v.HasEnglish);
     info.Data.Add(Schema.Page("CollectionPage", info.Title, info.Description));

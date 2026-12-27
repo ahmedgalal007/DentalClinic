@@ -1,11 +1,19 @@
-@* The buttons for a visitor who wants to come. Without a number yet, they lead to the contact page. *@
+@* The buttons for a visitor who wants to come. Without any number yet, they lead to the contact page. *@
 @{
     var settings = await Site.GetSettingsAsync();
     var info = PageDetails.Of(ViewData);
+    var whatsApp = Site.WhatsAppUrl(settings, info.WhatsAppText);
+    var call = SiteContext.CallUrl(settings);
 }
 <div class="buttons">
-    <a class="button rose" href="@(Site.WhatsAppUrl(settings, info.WhatsAppText) ?? Site.To(Paths.Contact))">@Site.T("راسلنا على واتساب", "Message us on WhatsApp")</a>
-    <a class="button" href="@(SiteContext.CallUrl(settings) ?? Site.To(Paths.Contact))">@Site.T("اتصل بالعيادة", "Call the clinic")</a>
+    @if (whatsApp is not null)
+    {
+        <a class="button rose" href="@whatsApp">@Site.T("راسلنا على واتساب", "Message us on WhatsApp")</a>
+    }
+    @if (call is not null || whatsApp is null)
+    {
+        <a class="button @(whatsApp is null ? "rose" : "")" href="@(call ?? Site.To(Paths.Contact))">@Site.T("اتصل بالعيادة", "Call the clinic")</a>
+    }
     @if (settings.OnlineBooking)
     {
         <a class="text-link" href="@Site.To(Paths.Booking)">@Site.T("احجز موعدًا أونلاين", "Book online")</a>

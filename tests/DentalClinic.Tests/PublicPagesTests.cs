@@ -79,7 +79,8 @@ public partial class PublicPagesTests(ClinicSite site) : IClassFixture<ClinicSit
     await site.ChangeSettingsAsync(settings =>
     {
       settings.WhatsApp = "010 1234 5678";
-      settings.Phone = "02 3812 3456";
+      settings.Phone = "03 512 3456";
+      settings.SecondPhone = null;
       settings.AddressAr = "شارع التجربة";
       (settings.Latitude, settings.Longitude) = (29.97, 30.94);
       settings.WorkingDays = [new(DayOfWeek.Saturday, new(12, 0), new(21, 0)), new(DayOfWeek.Sunday, new(12, 0), new(21, 0))];
@@ -88,16 +89,32 @@ public partial class PublicPagesTests(ClinicSite site) : IClassFixture<ClinicSit
     var html = await site.Browser().GetStringAsync("/contact", TestContext.Current.CancellationToken);
 
     Assert.Contains("https://wa.me/201012345678?text=", html);
-    Assert.Contains("tel:&#x2B;20238123456", html.Replace("tel:+", "tel:&#x2B;"));
+    Assert.Contains("tel:&#x2B;2035123456", html.Replace("tel:+", "tel:&#x2B;"));
     Assert.Contains("https://www.google.com/maps/dir/?api=1&amp;destination=29.97,30.94", html);
     var clinic = Data(html).Single(node => node.GetProperty("@type").GetString() == "Dentist");
-    Assert.Equal("+20238123456", clinic.GetProperty("telephone").GetString());
+    Assert.Equal("+2035123456", clinic.GetProperty("telephone").GetString());
     Assert.Equal(29.97, clinic.GetProperty("geo").GetProperty("latitude").GetDouble());
     Assert.StartsWith("شارع التجربة", clinic.GetProperty("address").GetProperty("streetAddress").GetString());
     var hours = Assert.Single(clinic.GetProperty("openingHoursSpecification").EnumerateArray());
     Assert.Equal("12:00", hours.GetProperty("opens").GetString());
     Assert.Equal(2, hours.GetProperty("dayOfWeek").GetArrayLength());
     Assert.False(clinic.TryGetProperty("aggregateRating", out _));
+  }
+
+  [Fact]
+  public async Task New_site_has_the_clinics_own_details()
+  {
+    await using var untouched = new ClinicSite();
+
+    var html = await untouched.Browser().GetStringAsync("/contact", TestContext.Current.CancellationToken);
+
+    Assert.DoesNotContain("wa.me", html);
+    var clinic = Data(html).Single(node => node.GetProperty("@type").GetString() == "Dentist");
+    Assert.Equal(["+201005229681", "+201555543164"], clinic.GetProperty("telephone").EnumerateArray().Select(p => p.GetString()));
+    Assert.Equal("الإسكندرية", clinic.GetProperty("address").GetProperty("addressLocality").GetString());
+    var hours = Assert.Single(clinic.GetProperty("openingHoursSpecification").EnumerateArray());
+    Assert.Equal("18:00", hours.GetProperty("opens").GetString());
+    Assert.Equal(3, hours.GetProperty("dayOfWeek").GetArrayLength());
   }
 
   [Fact]

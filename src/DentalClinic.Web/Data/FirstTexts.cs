@@ -6,7 +6,25 @@
 /// </summary>
 public static class FirstTexts
 {
-  public static HomeText HomeAr => new()
+  public static ClinicSettings Settings => new()
+  {
+    AddressAr = "14 شارع الملازم بسيوني، برج ريجنسي استايل",
+    AddressEn = "14 El-Molazem Bassiouny Street, Regency Style Tower",
+    LandmarkAr = "ناصية فندق ريجينسي وناصية مطعم بازوكا",
+    LandmarkEn = "On the corner of the Regency Hotel and Bazooka restaurant",
+    Phone = "01005229681",
+    SecondPhone = "01555543164",
+    WorkingDays =
+    [
+      new(DayOfWeek.Thursday, new(18, 0), new(22, 0)),
+      new(DayOfWeek.Friday, new(18, 0), new(22, 0)),
+      new(DayOfWeek.Saturday, new(18, 0), new(22, 0))
+    ],
+    HomeAr = HomeAr,
+    HomeEn = HomeEn
+  };
+
+  private static HomeText HomeAr => new()
   {
     Needs =
     [
@@ -25,7 +43,7 @@ public static class FirstTexts
     ]
   };
 
-  public static HomeText HomeEn => new()
+  private static HomeText HomeEn => new()
   {
     Needs =
     [
@@ -69,9 +87,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "زراعة الأسنان",
-        Heading = "زراعة الأسنان في 6 أكتوبر",
+        Heading = "زراعة الأسنان في الإسكندرية",
         Summary = "الزرعة جذر معدني صغير يوضع في عظم الفك مكان السن المفقود، ثم يُركّب فوقه تاج يشبه السن الطبيعي ولا يُخلع.",
-        SearchDescription = "زراعة الأسنان في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: الخطوات والمدة، ومن تناسبه الزراعة، والفرق بينها وبين الكوبري.",
+        SearchDescription = "زراعة الأسنان في العصافرة بحري بالإسكندرية مع د. محمد جلال: الخطوات والمدة، ومن تناسبه الزراعة، والفرق بينها وبين الكوبري.",
         Steps =
         [
           new("الكشف والأشعة", "نقيس العظم ونراجع حالتك الصحية وأدويتك."),
@@ -93,9 +111,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Dental implants",
-        Heading = "Dental implants in 6th of October",
+        Heading = "Dental implants in Alexandria",
         Summary = "An implant is a small metal root placed in the jawbone where a tooth is missing. A crown that looks like a natural tooth is then fixed on it.",
-        SearchDescription = "Dental implants in the 7th District, 6th of October City, with Dr. Mohamed Galal: steps, healing time, who they suit, and how they compare with a bridge.",
+        SearchDescription = "Dental implants in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: steps, healing time, who they suit, and how they compare with a bridge.",
         Steps =
         [
           new("Examination and X-ray", "We measure the bone and go through your health and medicines."),
@@ -122,9 +140,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "تيجان الأسنان",
-        Heading = "تيجان الأسنان (الطربوش) في 6 أكتوبر",
+        Heading = "تيجان الأسنان (الطربوش) في الإسكندرية",
         Summary = "التاج، أو الطربوش، غطاء ثابت بشكل السن ولونه. يحمي السن الضعيف أو المكسور ويعيد له شكله وقوته في المضغ.",
-        SearchDescription = "تركيب تيجان الأسنان (الطربوش) في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: متى تحتاج التاج، والخطوات، والزيركون والبورسلين.",
+        SearchDescription = "تركيب تيجان الأسنان (الطربوش) في العصافرة بحري بالإسكندرية مع د. محمد جلال: متى تحتاج التاج، والخطوات، والزيركون والبورسلين.",
         Steps =
         [
           new("الكشف", "نفحص السن والجذر، ونعالج التسوس أو الجذور أولًا إذا لزم."),
@@ -144,9 +162,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Dental crowns",
-        Heading = "Dental crowns in 6th of October",
+        Heading = "Dental crowns in Alexandria",
         Summary = "A crown is a fixed cover with the shape and colour of a tooth. It protects a weak or broken tooth and lets you chew on it again.",
-        SearchDescription = "Dental crowns in the 7th District, 6th of October City, with Dr. Mohamed Galal: when you need one, the steps, and zirconia or porcelain.",
+        SearchDescription = "Dental crowns in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: when you need one, the steps, and zirconia or porcelain.",
         Steps =
         [
           new("Examination", "We check the tooth and its root, and treat decay or the root canal first if needed."),
@@ -171,9 +189,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "كباري الأسنان",
-        Heading = "كوبري الأسنان في 6 أكتوبر",
+        Heading = "كوبري الأسنان في الإسكندرية",
         Summary = "الكوبري تعويض ثابت لسن مفقود أو أكثر. يستند على السنّين المجاورين للفراغ، ولا تخلعه للتنظيف.",
-        SearchDescription = "تركيب كوبري الأسنان في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: متى يناسبك، والخطوات، والفرق بينه وبين الزراعة.",
+        SearchDescription = "تركيب كوبري الأسنان في العصافرة بحري بالإسكندرية مع د. محمد جلال: متى يناسبك، والخطوات، والفرق بينه وبين الزراعة.",
         Steps =
         [
           new("الكشف والأشعة", "نتأكد أن الأسنان المجاورة تتحمل الكوبري."),
@@ -194,9 +212,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Dental bridges",
-        Heading = "Dental bridges in 6th of October",
+        Heading = "Dental bridges in Alexandria",
         Summary = "A bridge is a fixed replacement for one or more missing teeth. The teeth beside the gap hold it, and you don't take it out for cleaning.",
-        SearchDescription = "Dental bridges in the 7th District, 6th of October City, with Dr. Mohamed Galal: when a bridge suits you, the steps, and how it compares with an implant.",
+        SearchDescription = "Dental bridges in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: when a bridge suits you, the steps, and how it compares with an implant.",
         Steps =
         [
           new("Examination and X-ray", "We make sure that the neighbouring teeth can carry the bridge."),
@@ -222,9 +240,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "أطقم الأسنان",
-        Heading = "أطقم الأسنان المتحركة في 6 أكتوبر",
+        Heading = "أطقم الأسنان المتحركة في الإسكندرية",
         Summary = "الطقم المتحرك يعوّض الأسنان المفقودة وتخلعه للتنظيف. الكامل يعوّض كل أسنان الفك، والجزئي يعوّض بعضها.",
-        SearchDescription = "أطقم الأسنان الكاملة والجزئية في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: أي نوع يناسبك، والخطوات، والعناية بالطقم.",
+        SearchDescription = "أطقم الأسنان الكاملة والجزئية في العصافرة بحري بالإسكندرية مع د. محمد جلال: أي نوع يناسبك، والخطوات، والعناية بالطقم.",
         Steps =
         [
           new("الكشف", "نفحص اللثة والعظم والأسنان الباقية، ونختار نوع الطقم."),
@@ -244,9 +262,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Dentures",
-        Heading = "Dentures in 6th of October",
+        Heading = "Dentures in Alexandria",
         Summary = "A denture replaces missing teeth, and you take it out for cleaning. A complete one replaces all the teeth of a jaw, and a partial one replaces some.",
-        SearchDescription = "Complete and partial dentures in the 7th District, 6th of October City, with Dr. Mohamed Galal: which type suits you, the steps and daily care.",
+        SearchDescription = "Complete and partial dentures in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: which type suits you, the steps and daily care.",
         Steps =
         [
           new("Examination", "We check the gums, the bone and the remaining teeth, and choose the type."),
@@ -271,9 +289,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "طقم الأسنان الكامل",
-        Heading = "طقم الأسنان الكامل في 6 أكتوبر",
+        Heading = "طقم الأسنان الكامل في الإسكندرية",
         Summary = "يعوّض كل أسنان الفك العلوي أو السفلي أو كليهما. يستند على اللثة، ويمكن تثبيته على زرعات في بعض الحالات.",
-        SearchDescription = "تركيب طقم أسنان كامل في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: الخطوات، وفترة التعود، والطقم المثبت على زرعات.",
+        SearchDescription = "تركيب طقم أسنان كامل في العصافرة بحري بالإسكندرية مع د. محمد جلال: الخطوات، وفترة التعود، والطقم المثبت على زرعات.",
         Steps =
         [
           new("الكشف", "نفحص اللثة والعظم، ونحدد إن كانت هناك أسنان لا يمكن الاحتفاظ بها."),
@@ -293,9 +311,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Complete dentures",
-        Heading = "Complete dentures in 6th of October",
+        Heading = "Complete dentures in Alexandria",
         Summary = "A complete denture replaces all the teeth of the upper jaw, the lower jaw or both. It rests on the gums, and can be fixed on implants in some cases.",
-        SearchDescription = "Complete dentures in the 7th District, 6th of October City, with Dr. Mohamed Galal: the steps, getting used to them, and dentures on implants.",
+        SearchDescription = "Complete dentures in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: the steps, getting used to them, and dentures on implants.",
         Steps =
         [
           new("Examination", "We check the gums and bone, and whether any remaining teeth can't be kept."),
@@ -320,9 +338,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "طقم الأسنان الجزئي",
-        Heading = "طقم الأسنان الجزئي في 6 أكتوبر",
+        Heading = "طقم الأسنان الجزئي في الإسكندرية",
         Summary = "يعوّض بعض الأسنان المفقودة ويثبت بمشابك على الأسنان الباقية. تخلعه للتنظيف.",
-        SearchDescription = "طقم الأسنان الجزئي المتحرك في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: الأنواع والخطوات، والفرق بينه وبين الكوبري والزراعة.",
+        SearchDescription = "طقم الأسنان الجزئي المتحرك في العصافرة بحري بالإسكندرية مع د. محمد جلال: الأنواع والخطوات، والفرق بينه وبين الكوبري والزراعة.",
         Steps =
         [
           new("الكشف والأشعة", "نفحص الأسنان الباقية ونعالج ما يحتاج إلى علاج أولًا."),
@@ -343,9 +361,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Partial dentures",
-        Heading = "Partial dentures in 6th of October",
+        Heading = "Partial dentures in Alexandria",
         Summary = "A partial denture replaces some missing teeth and is held by clasps on the remaining ones. You take it out for cleaning.",
-        SearchDescription = "Partial dentures in the 7th District, 6th of October City, with Dr. Mohamed Galal: types, steps, and how they compare with a bridge and an implant.",
+        SearchDescription = "Partial dentures in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: types, steps, and how they compare with a bridge and an implant.",
         Steps =
         [
           new("Examination and X-ray", "We check the remaining teeth, and first treat those that need it."),
@@ -371,9 +389,9 @@ public static class FirstTexts
       Ar = new()
       {
         Name = "علاج الأسنان",
-        Heading = "علاج الأسنان في 6 أكتوبر",
+        Heading = "علاج الأسنان في الإسكندرية",
         Summary = "نعالج التسوس والألم بالحشو أو بعلاج الجذور، ونحافظ على السن الطبيعي كلما أمكن قبل التفكير في تعويضه.",
-        SearchDescription = "علاج الأسنان في الحي السابع بمدينة 6 أكتوبر مع د. محمد جلال: الحشو وعلاج الجذور، ومتى تحتاج كلًا منهما.",
+        SearchDescription = "علاج الأسنان في العصافرة بحري بالإسكندرية مع د. محمد جلال: الحشو وعلاج الجذور، ومتى تحتاج كلًا منهما.",
         Steps =
         [
           new("الكشف", "نسألك عن الألم ونفحص السن، ونطلب أشعة إذا لزم."),
@@ -393,9 +411,9 @@ public static class FirstTexts
       En = new()
       {
         Name = "Dental treatment",
-        Heading = "Dental treatment in 6th of October",
+        Heading = "Dental treatment in Alexandria",
         Summary = "We treat decay and pain with a filling or root canal treatment, and keep the natural tooth whenever possible before thinking of replacing it.",
-        SearchDescription = "Dental treatment in the 7th District, 6th of October City, with Dr. Mohamed Galal: fillings and root canal treatment, and when you need each.",
+        SearchDescription = "Dental treatment in Asafra Bahri, Alexandria, with Dr. Mohamed Galal: fillings and root canal treatment, and when you need each.",
         Steps =
         [
           new("Examination", "We ask about the pain, check the tooth, and take an X-ray if needed."),

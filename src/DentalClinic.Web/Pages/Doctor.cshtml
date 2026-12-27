@@ -2,10 +2,10 @@
 @{
     var info = PageDetails.Of(ViewData);
     var settings = await Site.GetSettingsAsync();
-    info.Title = Site.T("د. محمد جلال، استشاري زراعة وعلاج الأسنان في 6 أكتوبر", "Dr. Mohamed Galal, consultant in dental implants and treatment");
+    info.Title = Site.T("د. محمد جلال، استشاري تركيبات الأسنان واللثة في الإسكندرية", "Dr. Mohamed Galal, consultant prosthodontist in Alexandria");
     info.Description = Site.T(
-        "تعرّف على د. محمد جلال، استشاري زراعة وعلاج الأسنان في الحي السابع بمدينة 6 أكتوبر، والعلاجات التي يقدمها في العيادة.",
-        "Meet Dr. Mohamed Galal, consultant in dental implants and treatment in the 7th District, 6th of October City, and the treatments at the clinic.");
+        "تعرّف على د. محمد جلال، استشاري تركيبات الأسنان وعلاج اللثة وأخصائي زراعة الأسنان في العصافرة بحري بالإسكندرية، والعلاجات التي يقدمها في العيادة.",
+        "Meet Dr. Mohamed Galal, consultant in prosthodontics and periodontics and implant specialist in Asafra Bahri, Alexandria, and the treatments at the clinic.");
     var page = Schema.Page("ProfilePage", info.Title, info.Description);
     page["mainEntity"] = Schema.Doctor(settings);
     info.Data.Add(page);

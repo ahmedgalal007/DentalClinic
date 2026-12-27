@@ -35,7 +35,7 @@ public class SiteContext
   public string Language => IsEnglish ? "en" : "ar";
   public string ClinicName => T(Clinic.NameAr, Clinic.NameEn);
   public string DoctorName => T(Clinic.DoctorAr, Clinic.DoctorEn);
-  public string DoctorTitle => T(Clinic.DoctorTitleAr, Clinic.DoctorTitleEn);
+  public string[] DoctorTitles => IsEnglish ? Clinic.DoctorTitlesEn : Clinic.DoctorTitlesAr;
 
   /// <summary>Arabic is at the root of the site, and English under /en.</summary>
   public static (bool IsEnglish, string Path) Split(string? path)
@@ -69,8 +69,9 @@ public class SiteContext
     return $"https://wa.me/{number}?text={Uri.EscapeDataString(about)}";
   }
 
-  public static string? CallUrl(ClinicSettings settings) =>
-    PhoneNumber.Normalize(settings.Phone) is { } number ? $"tel:+{number}" : null;
+  public static string? CallUrl(ClinicSettings settings) => CallUrl(settings.Phone);
+
+  public static string? CallUrl(string? phone) => PhoneNumber.Normalize(phone) is { } number ? $"tel:+{number}" : null;
 
   public string? DirectionsUrl(ClinicSettings settings) => settings is { Latitude: { } latitude, Longitude: { } longitude }
     ? $"https://www.google.com/maps/dir/?api=1&destination={MapLocation.Format(latitude, longitude)}"
