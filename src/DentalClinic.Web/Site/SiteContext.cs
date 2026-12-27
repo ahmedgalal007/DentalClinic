@@ -35,6 +35,7 @@ public class SiteContext
   public string Language => IsEnglish ? "en" : "ar";
   public string ClinicName => T(Clinic.NameAr, Clinic.NameEn);
   public string DoctorName => T(Clinic.DoctorAr, Clinic.DoctorEn);
+  public string[] Areas => IsEnglish ? Clinic.AreasEn : Clinic.AreasAr;
   public string[] DoctorTitles => IsEnglish ? Clinic.DoctorTitlesEn : Clinic.DoctorTitlesAr;
 
   /// <summary>Arabic is at the root of the site, and English under /en.</summary>

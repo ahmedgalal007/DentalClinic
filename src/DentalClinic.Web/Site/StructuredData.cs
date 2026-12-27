@@ -65,7 +65,7 @@ public class StructuredData(SiteContext site)
     ["description"] = text.Summary,
     ["url"] = site.Absolute(site.Path),
     ["provider"] = Reference(ClinicId),
-    ["areaServed"] = City()
+    ["areaServed"] = Areas()
   };
 
   public JsonObject Video(CaseVideo video, string title, string summary) => new()
@@ -156,6 +156,7 @@ public class StructuredData(SiteContext site)
       ["image"] = settings.EntrancePhotoId is { } photo
         ? $"{site.BaseUrl}{Paths.Photo(photo)}" : $"{site.BaseUrl}{Paths.SharePicture}",
       ["address"] = address,
+      ["areaServed"] = Areas(),
       ["employee"] = Reference(DoctorId),
       ["hasOfferCatalog"] = new JsonObject
       {
@@ -206,6 +207,13 @@ public class StructuredData(SiteContext site)
     if (sameAs.Length > 0) clinic["sameAs"] = new JsonArray(sameAs);
     return clinic;
   }
+
+  private JsonArray Areas() => new([.. site.Areas.Select(name => new JsonObject
+  {
+    ["@type"] = "Place",
+    ["name"] = name,
+    ["containedInPlace"] = City()
+  })]);
 
   private JsonObject City() => new()
   {

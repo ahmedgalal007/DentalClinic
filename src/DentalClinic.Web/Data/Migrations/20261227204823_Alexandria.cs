@@ -48,6 +48,7 @@ public partial class Alexandria : Migration
                   "LandmarkAr" = 'ناصية فندق ريجينسي وناصية مطعم بازوكا',
                   "LandmarkEn" = 'On the corner of the Regency Hotel and Bazooka restaurant',
                   "Phone" = '01005229681',
+                  "WhatsApp" = coalesce("WhatsApp", '01005229681'),
                   "SecondPhone" = '01555543164',
                   "WorkingDays" = '[{"Day":4,"Opens":"18:00:00","Closes":"22:00:00"},{"Day":5,"Opens":"18:00:00","Closes":"22:00:00"},{"Day":6,"Opens":"18:00:00","Closes":"22:00:00"}]'
               WHERE "AddressAr" IS NULL AND "Phone" IS NULL AND "WorkingDays" = '[]';

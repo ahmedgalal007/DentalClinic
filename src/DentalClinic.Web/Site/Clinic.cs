@@ -12,6 +12,10 @@ public static class Clinic
     ["Consultant in prosthodontics", "Consultant in oral medicine and periodontics", "Specialist in dental implants"];
   public const string DistrictAr = "العصافرة بحري";
   public const string DistrictEn = "Asafra Bahri";
+
+  /// <summary>Where the clinic wants its patients to come from, the most important first. The first one is the clinic's own.</summary>
+  public static readonly string[] AreasAr = [DistrictAr, "العصافرة قبلي", "المندرة", "المنتزه", "سيدي بشر", "ميامي"];
+  public static readonly string[] AreasEn = [DistrictEn, "Asafra Qibli", "Mandara", "Montaza", "Sidi Bishr", "Miami"];
   public const string CityAr = "الإسكندرية";
   public const string CityEn = "Alexandria";
   public const string RegionAr = "محافظة الإسكندرية";

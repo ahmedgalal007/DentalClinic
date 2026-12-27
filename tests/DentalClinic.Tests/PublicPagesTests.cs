@@ -108,10 +108,13 @@ public partial class PublicPagesTests(ClinicSite site) : IClassFixture<ClinicSit
 
     var html = await untouched.Browser().GetStringAsync("/contact", TestContext.Current.CancellationToken);
 
-    Assert.DoesNotContain("wa.me", html);
+    Assert.Contains("https://wa.me/201005229681", html);
     var clinic = Data(html).Single(node => node.GetProperty("@type").GetString() == "Dentist");
     Assert.Equal(["+201005229681", "+201555543164"], clinic.GetProperty("telephone").EnumerateArray().Select(p => p.GetString()));
     Assert.Equal("الإسكندرية", clinic.GetProperty("address").GetProperty("addressLocality").GetString());
+    Assert.Equal(
+      ["العصافرة بحري", "العصافرة قبلي", "المندرة", "المنتزه", "سيدي بشر", "ميامي"],
+      clinic.GetProperty("areaServed").EnumerateArray().Select(a => a.GetProperty("name").GetString()));
     var hours = Assert.Single(clinic.GetProperty("openingHoursSpecification").EnumerateArray());
     Assert.Equal("18:00", hours.GetProperty("opens").GetString());
     Assert.Equal(3, hours.GetProperty("dayOfWeek").GetArrayLength());

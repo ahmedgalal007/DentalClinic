@@ -13,6 +13,7 @@ public static class FirstTexts
     LandmarkAr = "ناصية فندق ريجينسي وناصية مطعم بازوكا",
     LandmarkEn = "On the corner of the Regency Hotel and Bazooka restaurant",
     Phone = "01005229681",
+    WhatsApp = "01005229681",
     SecondPhone = "01555543164",
     WorkingDays =
     [

@@ -58,7 +58,7 @@
                     <dd><a href="@whatsApp" dir="ltr">@settings.WhatsApp</a></dd>
                 }
             </dl>
-            <p>@Site.T("العيادة قريبة من ميامي والمندرة وسيدي بشر.", "The clinic is close to Miami, Mandara and Sidi Bishr.")</p>
+            <p>@Site.T($"نرحب بالمرضى من {string.Join(" و", Site.Areas)}.", $"We welcome patients from {string.Join(", ", Site.Areas[..^1])} and {Site.Areas[^1]}.")</p>
             <partial name="_ContactButtons" />
         </div>
         @if (settings.EntrancePhotoId is { } photo)
